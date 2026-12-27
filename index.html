@@ -89,6 +89,7 @@ const Q=[
  {id:'fuel',m:1,q:'Which fuel could you store safely?',o:[['lp','Propane'],['gas','Gasoline'],['none','Neither yet']]}]],
 ['house','Your house','Anything we should know about the house or its wiring?',[
  {id:'elev',num:1,q:'What is the house’s elevation?',w:'Generators lose power as elevation rises. Leave it blank if you’re not sure.'},
+ {id:'sun',q:'Is there open ground that faces south, for solar panels?',w:'About 35 ft that gets sun most of the day in winter.',o:[['yes','Yes'],['some','Some, or partly shaded'],['no','No'],DK]},
  {id:'perm',q:'Can we add permanent wiring to the house?',o:[['yes','Yes'],['less','As little as possible'],['no','No, or we rent']]},
  {id:'move',q:'Might you take the system to another house?',o:[['yes','Yes'],['maybe','Maybe'],['no','No']]},
  {id:'room',q:'Is there indoor space for equipment that stays above freezing?',o:[['yes','Yes'],['cold','Only a cold crawl space or garage'],['no','No']]}]],
@@ -98,7 +99,7 @@ const Q=[
  {id:'lift',q:'Could someone roll a 125 to 200 lb unit on wheels?',o:[['yes','Yes'],['help','With help'],['no','No']]},
  {id:'diy',q:'Would you accept a unit built from separate parts, if an electrician checked it?',o:[['yes','Yes'],['rather','I’d rather have factory-made'],['no','No']]}]],
 ['money','Budget and timing','Anything else you’d like us to know?',[
- {id:'bud',q:'What could you spend on equipment?',w:'Installation is extra.',o:[['2500','Under $2,500'],['4000','$2,500 to $4,000'],['6000','$4,000 to $6,000'],['99999','More than $6,000'],['dk','Not sure']]},
+ {id:'bud',q:'What could you spend on equipment?',w:'Installation is extra.',o:[['2500','Under $2,500'],['4000','$2,500 to $4,000'],['6000','$4,000 to $6,000'],['10000','$6,000 to $10,000'],['20000','More than $10,000'],['dk','Not sure']]},
  {id:'when',q:'When do you need it working?',o:[['now','Right away'],['month','Within a month or two'],['later','No rush']]},
  {id:'top',q:'Which one thing matters most?',o:[['cost','Lowest cost'],['auto','Nothing to do when the power drops'],['water','Running water'],['simple','Least installation'],['run','Longest runtime']]}]]];
 let S={notes:{}},step=0;
