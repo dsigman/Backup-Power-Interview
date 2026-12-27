@@ -115,6 +115,10 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
 .acts button{min-height:46px;padding:10px 20px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:600}
 .acts button.p{background:var(--blue);color:var(--on)}
+#watch{margin-top:36px}#watch h3{font-size:24px;margin-bottom:10px}
+#watch dl{margin:0;display:grid;grid-template-columns:170px minmax(0,1fr);max-width:85ch}
+#watch dt,#watch dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}#watch dt{font-weight:600}
+@media(max-width:720px){#watch dl{grid-template-columns:minmax(0,1fr)}#watch dd{border:0;padding-top:0}#watch dt{padding-bottom:2px}}
 #out{margin-top:16px;min-height:220px}
 #six{padding-block:44px 40px}
 #six h2{font-size:32px;margin-bottom:12px}
@@ -134,11 +138,12 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 <div><h3>What would change the answer</h3><ul id="flips"></ul></div>
 <div><h3>Find out before buying</h3><ul id="todo"></ul></div>
 </div>
+<div id="watch" hidden><h3>Checking on it</h3><dl id="mon"></dl></div>
 <div class="acts"><button type="button" class="p" id="copy">Copy summary</button><button type="button" id="reset">Start a new interview</button><span id="said" role="status"></span></div>
 <label for="out" id="outl" hidden>Select and copy this text<textarea id="out" readonly></textarea></label>
 </div></div>
 <div id="six" class="wrap"><h2>All nine options against these answers</h2><div id="list"></div>
-<p class="fine">Costs are parts priced as of December 26 and 27, 2026, before tax, shipping, labor and the parts still to price. Version 8’s cart prices are from November 15. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries, or 32 kWh in version 9. Version 7 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
+<p class="fine">Costs are parts priced as of December 26 and 27, 2026, before tax, shipping, labor and the parts still to price. Version 8’s cart prices are from November 15. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries, or 32 kWh in version 9. Recharge points assume a 20% reserve, or the power station’s own limit in version 4. Version 7 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
 <div id="bar"><span id="barT"></span><a href="#result">See result</a></div>
 
 <script>
@@ -160,7 +165,8 @@ const Q=[
   {id:'med',m:1,q:'Which medical devices run at home?',o:[['oxy','Oxygen concentrator'],['cpap','CPAP or BiPAP'],['other','Other medical device'],['none','None']]},
   {id:'gap',core:1,q:'Can those devices stop for a few minutes while someone flips a switch?',w:'Versions 1 and 2 switch over by hand.',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:s=>hasMed(s)},
   {id:'cyl',q:'Is there backup oxygen in the house?',o:[['yes','Yes, enough for a night'],['some','Some, less than a night'],['no','No']],if:s=>s.med?.includes('oxy')},
-  {id:'hard',m:1,core:1,q:'What has to run that doesn’t have a plug?',w:'Portable options can only power things that plug in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','Nothing']]}]],
+  {id:'hard',m:1,core:1,q:'What has to run that doesn’t have a plug?',w:'Portable options can only power things that plug in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','Nothing']]},
+  {id:'mw',q:'Do they want to use a microwave in an outage?',w:'A 1,000W microwave draws about 1,500W while it runs.',o:[['yes','Yes'],['no','No']]}]],
  ['water','Water',[
   {id:'water',core:1,q:'What do they need for water in an outage?',o:[['must','Running water from the well'],['store','Stored water is enough'],['city','Not on a well']]},
   {id:'wbat',q:'Does the pump have to work without someone starting a generator?',w:'Versions 5, 8 and 9 are designed to do this from battery. Version 7 starts itself.',o:[['yes','Yes'],['nice','It would be nice'],['no','No, a generator is fine']],if:s=>s.water==='must'},
@@ -180,12 +186,25 @@ const Q=[
   {id:'room',q:'Is there indoor space for fixed equipment that stays above freezing?',w:'These batteries can’t charge below 32°F.',o:[['yes','Yes'],['cold','Only a cold crawl space or garage'],['no','No']]}]],
  ['people','People and daily use',[
   {id:'cords',q:'Are extension cords across rooms acceptable?',w:'Think about walkers, oxygen tubing, children and pets.',o:[['yes','Yes'],['few','One or two, out of the way'],['no','No, they’re a trip hazard']]},
+  {id:'mon',m:1,q:'How do they want to check power use and charge?',o:[['phone','On a phone at home'],['away','From anywhere, including family'],['scr','On a simple screen on the unit'],['none','They won’t check it']]},
   {id:'lift',q:'Can someone move 125 to 200 lb on wheels?',w:'Version 8 is heavier, at about 310 lb.',o:[['yes','Yes'],['help','With help'],['no','No']]},
   {id:'diy',q:'Is a home-assembled cart acceptable, if an electrician checks it?',o:[['yes','Yes'],['rather','They’d rather have factory-made'],['no','No']]}]],
  ['money','Budget and timing',[
   {id:'bud',q:'What can they spend on equipment?',w:'Installation is extra, and is largest for versions 1 to 3, 7 and 9.',o:[['2500','Under $2,500'],['4000','$2,500 to $4,000'],['6000','$4,000 to $6,000'],['99999','More than $6,000'],['dk','Not sure']]},
   {id:'when',q:'When do they need it working?',o:[['now','Right away'],['month','Within a month or two'],['later','No rush']]},
   {id:'top',q:'If they could have only one thing, what would it be?',o:[['cost','Lowest cost'],['auto','No action when power drops'],['water','Running water'],['simple','Least installation'],['run','Longest runtime']]}]]];
+// What each version shows out of the box, when to refill it, and when the microwave is OK.
+const M={
+ 1:['The inverter’s screen and the EG4 app show watts in use and battery charge. The Wi-Fi dongle is included.','Start the generator at 50%, with about 5 hours of oxygen and fridge left. Before bed, refill if it’s under 65%.','OK when the inverter shows under 1,500W.'],
+ 2:['The inverter’s screen and the SmartESS app show watts in use. The battery’s own app shows charge.','Start the generator at 50%, with about 2½ hours of oxygen and fridge left.','OK when the inverter shows under 1,200W. This version has the least room.'],
+ 3:['The inverter’s screen and app show watts in use. The battery’s app shows charge. Confirm the kit includes the Wi-Fi module.','Start the generator at 50%, with about 2½ hours of oxygen and fridge left.','OK when the inverter shows under 1,500W and the generator isn’t recharging.'],
+ 4:['One touchscreen and the Pecron app show watts, charge and time left.','Start the generator at 50%, with about 3 hours of oxygen and fridge left.','OK when the screen shows under 1,500W of output and it isn’t recharging.'],
+ 5:['The SunGoldPower app shows watts in use, and its Wi-Fi module is included. The battery’s app shows charge.','Start the generator at 50%, with about 2½ hours of oxygen and fridge left.','OK under 1,500W, once the well pump has stopped and the generator isn’t recharging.'],
+ 6:['The inverter’s screen and app show watts in use. The battery’s app shows charge. Confirm the kit includes the Wi-Fi module.','Start the generator at 50%, with about 2½ hours of oxygen and fridge left. A refill takes 5 to 6½ hours.','OK under 1,500W on circuit 2, but never while the small generator is running.'],
+ 7:['The generator has a color display and Wi-Fi that works only at the house. The tank has a fuel gauge, and the battery unit shows hours left.','Call for propane when the tank gauge reads 30%, about 4 days at half load.','OK at any time, even with everything else on.'],
+ 8:['The SunGoldPower app shows watts in use, and its Wi-Fi module is included. The battery app shows each battery’s charge.','Start the generator at 50%, with about 4½ hours of oxygen and fridge left. Before bed, refill if it’s under 75%.','OK under 2,500W, once the well pump has stopped and the generator isn’t recharging.'],
+ 9:['The SunGoldPower app shows watts in use, and its Wi-Fi module is included. The battery’s own screen and nearby app show charge.','Start the generator at 50%, with about 14 hours of oxygen and fridge left. Before bed, 40% is enough.','OK under 3,000W, when the water heater and generator recharging are both off.']};
+const monRows=n=>[['What it shows',M[n][0]],[n===7?'When to refuel':'When to recharge',M[n][1]],['Microwave',M[n][2]]];
 const ALL=Q.flatMap(s=>s[2]),EMPTY=()=>({elev:'',hp:'',notes:{}});
 let S=EMPTY(),KEY=BASE,sent=null,bad=0;
 // Read a client's answers from the link. Only known questions and choices are kept.
@@ -252,6 +271,10 @@ function judge(s0){
   if(el>7000&&auto)up(1,'Needs no altitude parts, and still makes about '+(Math.round(14*(1-.035*el/1000)*10)/10)+' kW here.');
   if(el>9000&&n===6)dn(1,'Its generator’s altitude kit stops at 9,000 ft.');
   if(el>9800&&n===4)dn(3,'The power station is rated only to about 9,800 ft.');
+  if(s.mw==='yes'){if(auto)up(.5,'Can run a microwave at any time.');else if(n===8||whole)up(1,'Has room for a microwave on top of the medical devices and fridge.');else if(n===2)dn(.5,'Has the least room for a microwave, so other kitchen devices must be off.');else if(n===6)dn(.5,'The microwave can’t run while its small generator is on.')}
+  if(s.mon?.includes('away')){if(auto)dn(3,'No one can check it from away without added equipment.');else if(n===3||n===6||whole)up(.5);else up(1,'Family can check it from anywhere while the house has internet.')}
+  if(s.mon?.includes('scr')&&n===4)up(2,'One screen shows watts, charge and time left.');
+  if(s.mon?.includes('none')&&auto)up(2,'Needs the least checking.');
   if(s.top==='cost')up({6:3,2:2,3:1}[n]||0,n===6?'Lowest parts cost of the nine.':'');
   if(s.top==='auto'&&n>2)up(auto?3:2);if(s.top==='water'&&o.well)up(auto||bat?3:2);
   if(s.top==='simple')up({6:2,4:3,5:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:n===1||whole?4:n===8?3:0);
@@ -272,6 +295,10 @@ function todo(s,top){
  if(el>3000&&o.n===6)t.push('Have a mechanic fit the WEN’s altitude kit before the first outage.');
  if(el>6561&&o.n===1)t.push('Pick a replacement inverter rated for '+el.toLocaleString('en-US')+' ft.');
  if(el>6561&&[2,3,5,6,8,9].includes(o.n))t.push('Ask the inverter maker about '+el.toLocaleString('en-US')+' ft.');
+ if(s.mw==='yes')t.push('Read the input watts on the microwave’s label. The plans assume 1,500W.');
+ if(s.mon?.includes('away')&&o.n!==7)t.push('Plug the internet router into backup power, or no one can check the system from away.');
+ if(s.mon?.includes('away')&&o.n===7)t.push('Ask the installer about adding remote monitoring, and the propane supplier about a tank monitor.');
+ if(o.n!==7)t.push('Set up the phone app and test it before the first outage.');
  if(o.n===4)t.push('Confirm the power station’s stock and ship date.');
  if(o.n===8)t.push('Have the electrician choose the battery cable size and main breaker, and add 30A protection for the well cord.');
  if(o.kind==='cart')t.push('Have an electrician review the parts first, then check the finished cart.');
@@ -317,6 +344,7 @@ function draw(){
  $('pros').innerHTML=ready?lis(top.pros.length?top.pros:['It has fewer drawbacks than the others for these answers.']):lis(['Shown once the key questions are answered.']);
  $('cons').innerHTML=ready?lis(top.stop.concat(top.cons).length?top.stop.concat(top.cons):['Nothing major from these answers.']):lis(['Shown once the key questions are answered.']);
  $('flips').innerHTML=ready?lis(F.length?F.map(([q,t,x])=>`“${q}” If the answer were “${t}”, version ${x.n} (${x.name}) would lead.`):['No single answer would change it.']):lis(['Shown once the key questions are answered.']);
+ $('watch').hidden=!ready;$('mon').innerHTML=monRows(o.n).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
  $('todo').innerHTML=ready?lis(todo(S,top)):lis(['Shown once the key questions are answered.']);
  $('list').innerHTML=rs.map(r=>`<article><div><h3>${r.o.n}. ${r.o.name}</h3><p class="m">${ready?level(r)+'. ':''}About ${money(r.c)} in parts</p><p><a href="https://claude.ai/artifact/${r.o.url}">Open the slides</a></p></div><div><p>${r.o.d}</p><ul>${r.stop.map(t=>`<li class="no">${esc(t)}</li>`).join('')+r.pros.slice(0,3).map(t=>`<li class="yes">${esc(t)}</li>`).join('')+r.cons.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
  const w=o.well&&(S.water==='must'||!S.water);
@@ -328,7 +356,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}const l=$
 function summary(){
  const{rs,top,ready,F,ls}=draw(),L=['Backup power interview'+(S.label?': '+S.label:''),new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),''];
  if(ready){L.push((top.stop.length?'Closest option: ':'Best fit: ')+`version ${top.o.n}, ${top.o.name}`,`Parts priced so far: ${money(top.c)}`);if(rs[1])L.push(`Next: version ${rs[1].o.n}, ${rs[1].o.name}`);
-  if(ls.length)L.push('','Important',...ls.map(t=>'- '+t));L.push('','Why it fits',...top.pros.map(t=>'- '+t),'','What they give up',...top.stop.concat(top.cons).map(t=>'- '+t),'','Find out before buying',...todo(S,top).map(t=>'- '+t))}
+  if(ls.length)L.push('','Important',...ls.map(t=>'- '+t));L.push('','Why it fits',...top.pros.map(t=>'- '+t),'','What they give up',...top.stop.concat(top.cons).map(t=>'- '+t),'','Checking on it',...monRows(top.o.n).map(([a,b])=>`- ${a}: ${b}`),'','Find out before buying',...todo(S,top).map(t=>'- '+t))}
  else L.push('Not enough answers yet for a recommendation.');
  for(const[id,t,qs]of Q){L.push('',t);for(const q of qs)if(shown(q,S))L.push(`${q.q} ${ansText(q,S)||'Not answered'}`);if(S.notes?.[id])L.push('Notes: '+S.notes[id])}
  return L.join('\n')}

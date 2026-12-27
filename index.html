@@ -73,7 +73,8 @@ const Q=[
  {id:'med',m:1,q:'Which medical devices are used at home?',o:[['oxy','Oxygen concentrator'],['cpap','CPAP or BiPAP'],['other','Another medical device'],['none','None']]},
  {id:'gap',q:'If the power went out, could those devices stop for a few minutes?',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:med},
  {id:'cyl',q:'Do you have backup oxygen, such as tanks?',o:[['yes','Yes, enough for a night'],['some','Some, but less than a night'],['no','No']],if:s=>s.med?.includes('oxy')},
- {id:'hard',m:1,q:'Which of these must work in an outage?',w:'These are wired into the house instead of plugged in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','None of these']]}]],
+ {id:'hard',m:1,q:'Which of these must work in an outage?',w:'These are wired into the house instead of plugged in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','None of these']]},
+ {id:'mw',q:'Do you want to use a microwave in an outage?',w:'It uses a lot of power for a short time, so we plan for it.',o:[['yes','Yes'],['no','No']]}]],
 ['water','Water','Anything we should know about the well or water?',[
  {id:'water',q:'What do you need for water in an outage?',o:[['must','Running water from our well'],['store','Stored water is enough'],['city','We’re not on a well']]},
  {id:'wbat',q:'Does the well have to work without anyone starting a generator?',o:[['yes','Yes'],['nice','It would be nice'],['no','No, starting a generator is fine']],if:well},
@@ -93,6 +94,7 @@ const Q=[
  {id:'room',q:'Is there indoor space for equipment that stays above freezing?',o:[['yes','Yes'],['cold','Only a cold crawl space or garage'],['no','No']]}]],
 ['people','Daily use','Anything else about who lives there and what would be hard for them?',[
  {id:'cords',q:'Would extension cords across rooms be OK in an outage?',w:'Think about walkers, oxygen tubing, children and pets.',o:[['yes','Yes'],['few','One or two, out of the way'],['no','No, someone could trip']]},
+ {id:'mon',m:1,q:'How would you like to check how much power is left?',o:[['phone','On a phone at home'],['away','From anywhere, including family'],['scr','On a simple screen on the unit'],['none','I’d rather not have to check']]},
  {id:'lift',q:'Could someone roll a 125 to 200 lb unit on wheels?',o:[['yes','Yes'],['help','With help'],['no','No']]},
  {id:'diy',q:'Would you accept a unit built from separate parts, if an electrician checked it?',o:[['yes','Yes'],['rather','I’d rather have factory-made'],['no','No']]}]],
 ['money','Budget and timing','Anything else you’d like us to know?',[
