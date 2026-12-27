@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backup power questions</title>
+<style>:root{color-scheme:light dark}body{font:18px/1.5 Arial,sans-serif;margin:40px 20px}</style>
+</head>
+<body>
+<p>Opening the form. If nothing happens, <a id="go" href="/Backup-Power-Interview/">tap here</a>.</p>
+<script>
+// Some apps turn the # in a link into %23, which GitHub reads as a missing file. Rebuild the link and open it.
+{
+let p=location.pathname+location.search+location.hash;
+for(let i=0;i<3;i++)try{p=decodeURIComponent(p)}catch{break}
+const base='/'+location.pathname.split(/[\/%]/)[1]+'/',a=p.match(/review\.html.*?a=([\w-]+)/),m=p.match(/[^\s@?&,\/#=]+@[^\s@?&,\/#=]+\.[a-z]{2,}/i);
+const u=a?base+'review.html#a='+a[1]:/review/i.test(p)?base+'review.html':base+(m?'#to='+m[0]:'');
+document.getElementById('go').href=u;location.replace(u);
+}
+</script>
+</body>
+</html>
