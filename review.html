@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backup power review</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a24);--ink:light-dark(#17222e,#e8eef4);--soft:light-dark(#4a5968,#a9b8c6);--line:light-dark(#c9d3dc,#34475a);--field:light-dark(#eaf1f8,#1a2938);--blue:light-dark(#1c5c9e,#7db7ee);--on:light-dark(#fff,#0d1822);--good:light-dark(#1d6b43,#6fcf9b);--bad:light-dark(#a52720,#ff9a90);--warn:light-dark(#fbe9cc,#3d2f14);--warnink:light-dark(#6b3800,#ffd9a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;line-height:1.1;margin:0}
+p,ul,ol{margin:0}a{color:var(--blue)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#17324d;color:#f3f7fa}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end;padding-top:32px}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin-top:12px;max-width:46ch;color:#d3e0eb}
+header label{display:block;margin:20px 0 32px;font-weight:600}
+header input{display:block;width:100%;max-width:380px;margin-top:6px;padding:10px 12px;font-size:16px;border:1px solid #7f9ab3;border-radius:8px;background:#0f263c;color:#f3f7fa}
+header input::placeholder{color:#a9bfd2;font-weight:400;opacity:1}
+#scene{display:block;width:100%;height:auto}
+#scene text{font:600 17px Barlow,Arial,sans-serif;fill:#17222e}
+#scene g[hidden]{display:none}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:24px}header label{margin-bottom:20px}}
+</style>
+<header><div class="wrap">
+<div>
+<h1>Backup power interview</h1>
+<p id="src">Tap the answers as you talk. The seven options re-rank as you go. Tap an answer again to clear it.</p>
+<label for="label">Name this interview (optional)
+<input id="label" type="text" maxlength="60" autocomplete="off" placeholder="House or job name"></label>
+</div>
+<svg id="scene" viewBox="0 0 600 300" role="img" aria-label="House drawing showing the leading option">
+<rect width="600" height="300" fill="#bcdcf0"/>
+<path d="M0 236h600v64H0z" fill="#9c7350"/><path d="M0 230h600v9H0z" fill="#7fa866"/>
+<path d="M30 104L200 30l170 74z" fill="#5b4636"/><path d="M50 104h300v130H50z" fill="#f9fbfc" stroke="#3b4855" stroke-width="3"/>
+<g fill="none" stroke-width="5"><path id="wLine" d="M400 196v64h136" stroke="#5e3391"/><path d="M212 206h48v-6" stroke="#2a8757"/><path d="M160 218h-48" stroke="#2a8757"/></g>
+<rect x="74" y="152" width="40" height="80" rx="4" fill="#dde4eb" stroke="#3b4855" stroke-width="3"/><path d="M74 180h40" stroke="#3b4855" stroke-width="2"/>
+<rect x="258" y="190" width="34" height="42" rx="6" fill="#c6d8e8" stroke="#3b4855" stroke-width="3"/><circle cx="275" cy="204" r="7" fill="#f9fbfc" stroke="#3b4855" stroke-width="2"/>
+<path d="M314 188l7-18h12l7 18z" fill="#f2c230" stroke="#3b4855" stroke-width="2"/><path d="M327 188v43m-9 0h18" stroke="#3b4855" stroke-width="3"/>
+<g id="mWall"><rect x="164" y="122" width="44" height="54" rx="4" fill="#fff" stroke="#3b4855" stroke-width="3"/><rect x="174" y="130" width="24" height="14" fill="#15304a"/><rect x="164" y="184" width="44" height="44" rx="4" fill="#3a444f" stroke="#17222e" stroke-width="3"/><rect x="172" y="192" width="28" height="9" fill="#5fd38a"/><g id="mTwo"><rect x="216" y="184" width="34" height="44" rx="4" fill="#3a444f" stroke="#17222e" stroke-width="3"/><rect x="222" y="192" width="22" height="9" fill="#5fd38a"/></g></g>
+<g id="mStation"><rect x="152" y="174" width="70" height="46" rx="7" fill="#3a444f" stroke="#17222e" stroke-width="3"/><rect x="160" y="182" width="26" height="14" fill="#7fd0ff"/><circle cx="204" cy="198" r="8" fill="#aeb9c4"/><circle cx="164" cy="226" r="6" fill="#17222e"/><circle cx="210" cy="226" r="6" fill="#17222e"/></g>
+<g id="mCart"><path d="M160 230v-98q0-10 10-10h32q10 0 10 10v98" fill="none" stroke="#c2362f" stroke-width="6"/><rect x="167" y="132" width="38" height="44" rx="4" fill="#fff" stroke="#3b4855" stroke-width="2"/><rect x="175" y="139" width="22" height="12" fill="#15304a"/><rect x="166" y="181" width="40" height="44" rx="3" fill="#3a444f" stroke="#17222e" stroke-width="2"/><rect x="172" y="188" width="28" height="8" fill="#5fd38a"/><circle cx="158" cy="230" r="8" fill="#17222e"/><circle cx="214" cy="230" r="8" fill="#17222e"/></g>
+<g id="mWell"><rect x="386" y="150" width="30" height="46" rx="3" fill="#aeb9c4" stroke="#3b4855" stroke-width="3"/><path d="M401 182v-16" stroke="#c2362f" stroke-width="6"/></g>
+<g id="mAuto"><rect x="424" y="180" width="96" height="50" rx="4" fill="#dde4eb" stroke="#3b4855" stroke-width="3"/><path d="M420 182l8-10h88l8 10z" fill="#aeb9c4" stroke="#3b4855" stroke-width="2"/><path d="M434 194h32m-32 9h32m-32 9h32m-32 9h32" stroke="#5c6975" stroke-width="3"/><rect x="478" y="192" width="30" height="18" rx="2" fill="#14304a"/><path d="M350 200h74" stroke="#c46a12" stroke-width="5"/><rect x="164" y="150" width="44" height="82" rx="10" fill="#fff" stroke="#3b4855" stroke-width="3"/><rect x="178" y="178" width="16" height="22" fill="#aeb9c4"/><rect x="216" y="176" width="34" height="56" rx="3" fill="#aeb9c4" stroke="#3b4855" stroke-width="3"/><path d="M233 194q12 13 7 23q-3 6-7 6q-8 0-8-10q1-9 8-19z" fill="#e08a2c"/></g>
+<g id="mGen"><rect x="438" y="190" width="72" height="42" rx="7" fill="#e08a2c" stroke="#17222e" stroke-width="3"/><rect x="446" y="198" width="28" height="24" fill="#3a444f"/><path d="M482 202h20m-20 8h20m-20 8h20" stroke="#8f5212" stroke-width="3"/></g>
+<rect x="534" y="222" width="26" height="74" fill="#8dc0e3" stroke="#3b4855" stroke-width="3"/><rect x="541" y="256" width="12" height="32" rx="4" fill="#4b5763"/>
+<text id="sName" x="585" y="32" text-anchor="end"></text><text id="sSub" x="585" y="54" text-anchor="end" style="font-weight:500;font-size:15px"></text>
+</svg>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 20px 14px 0;color:var(--ink);text-decoration:none;font-weight:600}
+nav a span{color:var(--soft);font-weight:500}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start;padding-block:32px 48px}
+section.q{padding-bottom:40px}
+section.q h2{font-size:32px;margin-bottom:4px}
+fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:20px 0 0}
+fieldset[hidden]{display:none}
+legend{float:left;width:100%;padding:0;font-weight:600;font-size:19px;line-height:1.3}
+legend+*{clear:both}
+.why{color:var(--soft);font-size:16px;margin-top:4px;max-width:62ch}
+.opts{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px}
+.opts button{min-height:46px;padding:9px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);text-align:left}
+.opts button:hover{border-color:var(--blue)}
+.opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
+.num{display:flex;align-items:center;gap:10px;margin-top:12px}
+.num input{width:130px;min-height:46px;font-size:18px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+section.q>label{display:block;margin-top:22px;font-weight:600}
+textarea{display:block;width:100%;min-height:76px;margin-top:6px;padding:10px 12px;font-size:16px;font-weight:400;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+aside{position:sticky;top:72px;background:var(--field);border-radius:12px;padding:22px}
+aside h2{font-size:26px}
+aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
+.rank{padding:10px 0;border-top:1px solid var(--line)}
+.rank b{display:flex;justify-content:space-between;gap:10px;font-weight:600;line-height:1.25}
+.rank b span{flex:none;font-weight:500;color:var(--soft);font-size:15px}
+.rank i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}
+.rank i u{display:block;height:100%;background:var(--blue);transition:width .25s}
+.rank.x b{color:var(--soft)}.rank.x u{background:var(--soft)}
+#bar{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}#bar{display:flex;position:sticky;bottom:0;z-index:4;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#17324d;color:#f3f7fa}#bar a{flex:none;color:#17324d;background:#f3f7fa;border-radius:8px;padding:10px 16px;font-weight:600;text-decoration:none}#bar span{line-height:1.25}}
+</style>
+<nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+<form id="form" autocomplete="off"></form>
+<aside aria-live="polite"><h2>Where it stands</h2><p id="count"></p><div id="ranks"></div></aside>
+</main>
+
+<style>
+#result{background:var(--field);padding-block:44px 56px}
+#result h2{font-size:clamp(32px,4.6vw,48px)}
+#lead{font-size:19px;margin-top:10px;max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:26px 0;padding:0;list-style:none}
+.facts b{display:block;font:700 28px/1.1 "Barlow Semi Condensed",Arial,sans-serif;color:var(--blue)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:28px}
+.cols h3{font-size:24px;margin-bottom:10px}
+.cols ul{padding-left:20px}.cols li{margin-top:7px;max-width:62ch}
+#alerts li{list-style:none;background:var(--warn);color:var(--warnink);border-radius:8px;padding:13px 16px;margin-top:10px}
+#alerts{padding:0;margin-top:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.acts button{min-height:46px;padding:10px 20px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:600}
+.acts button.p{background:var(--blue);color:var(--on)}
+#out{margin-top:16px;min-height:220px}
+#six{padding-block:44px 40px}
+#six h2{font-size:32px;margin-bottom:12px}
+#six article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:8px 32px;padding:18px 0;border-top:1px solid var(--line)}
+#six h3{font-size:23px}#six ul{padding-left:20px}#six .no{color:var(--bad)}#six .yes{color:var(--good)}
+#six .m{color:var(--soft)}
+.fine{color:var(--soft);font-size:15px;max-width:85ch;margin-top:18px}
+@media(max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,#six article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="result"><div class="wrap">
+<h2 id="best"></h2><p id="lead"></p>
+<ul id="alerts"></ul>
+<ul class="facts" id="facts"></ul>
+<div class="cols">
+<div><h3>Why it fits</h3><ul id="pros"></ul></div>
+<div><h3>What they give up</h3><ul id="cons"></ul></div>
+<div><h3>What would change the answer</h3><ul id="flips"></ul></div>
+<div><h3>Find out before buying</h3><ul id="todo"></ul></div>
+</div>
+<div class="acts"><button type="button" class="p" id="copy">Copy summary</button><button type="button" id="reset">Start a new interview</button><span id="said" role="status"></span></div>
+<label for="out" id="outl" hidden>Select and copy this text<textarea id="out" readonly></textarea></label>
+</div></div>
+<div id="six" class="wrap"><h2>All seven options against these answers</h2><div id="list"></div>
+<p class="fine">Costs are parts priced as of December 26 and 27, 2026, before tax, shipping, labor and the parts still to price. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries. Version 7 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
+<div id="bar"><span id="barT"></span><a href="#result">See result</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),BASE='backup-review-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const O=[
+ {n:1,name:'Full built-in system',kind:'wall',two:1,well:1,cost:5831,ox:'14 to 15 hours',cp:'45 hours or more',refill:'About 3 hours',sw:'By hand',pump:'Generator',url:'B7T7GfqHi16WHKzb9gr16f',d:'Two batteries wired to house circuits, with the well pump on the generator.'},
+ {n:2,name:'Built-in, 120V only',kind:'wall',cost:2849,ox:'About 7 hours',cp:'About 22 hours',refill:'About 2 hours',sw:'By hand',pump:'None',url:'SefYfuTG3JMNKuTy4yWE1A',d:'One battery wired to house circuits. No water in an outage.'},
+ {n:3,name:'Built-in, with well',kind:'wall',well:1,cost:3457,ox:'About 7 hours',cp:'About 22 hours',refill:'About 4 hours',sw:'Automatic',pump:'Generator',url:'7UpntYgXr94FVMNtsjXf7D',d:'One battery wired to house circuits, with the well pump on the generator.'},
+ {n:4,name:'Portable power station',kind:'station',well:1,cost:3725,ox:'About 7 hours',cp:'About 20 hours',refill:'4 to 5 hours',sw:'Automatic',pump:'Generator',url:'Lg6KkrZ89Q1mHX9Rv2vYHM',d:'A factory-made unit on wheels. Devices plug in, and the generator runs the well pump.'},
+ {n:5,name:'240V hand truck',kind:'cart',well:1,cost:3962,ox:'About 6½ hours',cp:'About 17 hours',refill:'About 2 hours',sw:'Automatic',pump:'Battery or generator',url:'Haypv43w5JFRMffuMPbXgf',d:'A home-assembled cart that can run the devices and the well pump from its battery.'},
+ {n:6,name:'120V hand truck',kind:'cart',cost:2030,ox:'About 7 hours',cp:'About 20 hours',refill:'5 to 6½ hours',sw:'Automatic',pump:'None',url:'UAqhUMXfAqM4QaTjNudwaS',d:'A home-assembled cart for plug-in devices only. No water in an outage.'},
+ {n:7,name:'Automatic propane generator',kind:'auto',well:1,cost:5706,ox:'While propane lasts',cp:'While propane lasts',refill:'Starts itself',sw:'Automatic',pump:'Generator, by itself',url:'4z6NH33psPoz3FmvUVn3DW',d:'A permanent 14 kW generator that starts itself and runs the whole house, with furnace heat and hot water once a day.'}];
+const Q=[
+ ['medical','Medical and essentials',[
+  {id:'med',m:1,q:'Which medical devices run at home?',o:[['oxy','Oxygen concentrator'],['cpap','CPAP or BiPAP'],['other','Other medical device'],['none','None']]},
+  {id:'gap',core:1,q:'Can those devices stop for a few minutes while someone flips a switch?',w:'Versions 1 and 2 switch over by hand.',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:s=>hasMed(s)},
+  {id:'cyl',q:'Is there backup oxygen in the house?',o:[['yes','Yes, enough for a night'],['some','Some, less than a night'],['no','No']],if:s=>s.med?.includes('oxy')},
+  {id:'hard',m:1,core:1,q:'What has to run that doesn’t have a plug?',w:'Portable options can only power things that plug in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','Nothing']]}]],
+ ['water','Water',[
+  {id:'water',core:1,q:'What do they need for water in an outage?',o:[['must','Running water from the well'],['store','Stored water is enough'],['city','Not on a well']]},
+  {id:'wbat',q:'Does the pump have to work without someone starting a generator?',w:'Version 5 is designed to try this from its battery. Version 7 starts itself.',o:[['yes','Yes'],['nice','It would be nice'],['no','No, a generator is fine']],if:s=>s.water==='must'},
+  {id:'hp',q:'What size is the well pump?',o:[['half','1/2 hp'],['more','3/4 hp or larger'],['dk','Don’t know']],if:s=>s.water==='must'},
+  {id:'volt',q:'Is the pump 240V?',w:'A two-pole breaker in the panel usually means 240V.',o:[['240','240V'],['120','120V'],['dk','Don’t know']],if:s=>s.water==='must'},
+  {id:'wire',q:'Is it a 2-wire or 3-wire pump?',w:'A 3-wire pump has a control box on the wall and starts more easily.',o:[['2','2-wire'],['3','3-wire, with a control box'],['dk','Don’t know']],if:s=>s.water==='must'}]],
+ ['outages','Outages',[
+  {id:'long',q:'How long is the longest outage they want to cover?',o:[['s','Under 6 hours'],['d','6 to 24 hours'],['m','1 to 3 days'],['w','Longer than 3 days']]},
+  {id:'night',q:'Does it have to last a whole night without anyone touching it?',o:[['yes','Yes'],['nice','It would be nice'],['no','No']]},
+  {id:'gen',core:1,q:'Who can start and refuel a generator outdoors, even at night or in snow?',o:[['yes','Someone always can'],['some','Someone usually can'],['no','No one']]},
+  {id:'tank',q:'Is there a large propane tank on site?',w:'A propane furnace usually means yes. Version 7 needs about 500 gallons.',o:[['big','Yes, about 500 gallons or more'],['small','Yes, but smaller'],['no','No'],['dk','Don’t know the size']]},
+  {id:'fuel',m:1,q:'Which fuel can they store safely?',o:[['lp','Propane'],['gas','Gasoline'],['none','Neither yet']]}]],
+ ['house','House and wiring',[
+  {id:'elev',num:1,q:'What is the house’s elevation?',w:'Generators lose power as elevation rises, and some equipment has a limit.'},
+  {id:'perm',core:1,q:'Can permanent wiring be added to the house?',o:[['yes','Yes'],['less','As little as possible'],['no','No, or they rent']]},
+  {id:'move',q:'Might the system move to another house?',o:[['yes','Yes'],['maybe','Maybe'],['no','No']]},
+  {id:'room',q:'Is there indoor space for fixed equipment that stays above freezing?',w:'These batteries can’t charge below 32°F.',o:[['yes','Yes'],['cold','Only a cold crawl space or garage'],['no','No']]}]],
+ ['people','People and daily use',[
+  {id:'cords',q:'Are extension cords across rooms acceptable?',w:'Think about walkers, oxygen tubing, children and pets.',o:[['yes','Yes'],['few','One or two, out of the way'],['no','No, they’re a trip hazard']]},
+  {id:'lift',q:'Can someone move 125 to 200 lb on wheels?',o:[['yes','Yes'],['help','With help'],['no','No']]},
+  {id:'diy',q:'Is a home-assembled cart acceptable, if an electrician checks it?',o:[['yes','Yes'],['rather','They’d rather have factory-made'],['no','No']]}]],
+ ['money','Budget and timing',[
+  {id:'bud',q:'What can they spend on equipment?',w:'Installation is extra, and is largest for versions 1 to 3 and 7.',o:[['2500','Under $2,500'],['4000','$2,500 to $4,000'],['6000','$4,000 to $6,000'],['99999','More than $6,000'],['dk','Not sure']]},
+  {id:'when',q:'When do they need it working?',o:[['now','Right away'],['month','Within a month or two'],['later','No rush']]},
+  {id:'top',q:'If they could have only one thing, what would it be?',o:[['cost','Lowest cost'],['auto','No action when power drops'],['water','Running water'],['simple','Least installation'],['run','Longest runtime']]}]]];
+const ALL=Q.flatMap(s=>s[2]),EMPTY=()=>({elev:'',hp:'',notes:{}});
+let S=EMPTY(),KEY=BASE,sent=null,bad=0;
+// Read a client's answers from the link. Only known questions and choices are kept.
+if(location.hash.startsWith('#a='))try{
+ const raw=location.hash.slice(3),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+ if(d.v!==1)throw 0;sent=EMPTY();
+ for(const q of ALL){const v=d[q.id],ok=x=>q.o.some(o=>o[0]===x);if(q.num)sent[q.id]=String(v||'').replace(/\D/g,'').slice(0,6);else if(q.m){if(Array.isArray(v))sent[q.id]=v.filter(ok)}else if(ok(v))sent[q.id]=v}
+ if(typeof d.label==='string')sent.label=d.label.slice(0,60);
+ for(const[id]of Q)if(typeof d.notes?.[id]==='string')sent.notes[id]=d.notes[id].slice(0,250);
+ let h=0;for(const c of raw)h=(h*31+c.charCodeAt(0))>>>0;KEY=BASE+'-'+h+'-'+raw.length;
+}catch{sent=null;bad=1}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#a='))location.reload()});
+const hasMed=s=>!!s.med?.some(x=>x!=='none'),shown=(q,s)=>!q.if||q.if(s),done=(q,s)=>q.m?!!s[q.id]?.length:!!s[q.id];
+const el=s=>parseInt(s.elev)||0;
+const money=n=>'$'+n.toLocaleString('en-US');
+
+function costOf(o,s){return s.water&&s.water!=='must'&&(o.n===4||o.n===5)?o.cost-327:o.cost}
+function judge(s0){
+ const s={};for(const q of ALL)if(shown(q,s0))s[q.id]=s0[q.id];
+ const el=parseInt(s.elev)||0,hard=(s.hard||[]).filter(x=>x==='furn'||x==='light'),wh=s.hard?.includes('wh'),oxy=s.med?.includes('oxy'),med=hasMed(s);
+ return O.map(o=>{
+  let p=10;const pros=[],cons=[],stop=[],n=o.n,auto=n===7,wall=n<4||auto,cart=n===5||n===6;
+  const up=(k,t)=>{p+=k;if(t)pros.push(t)},dn=(k,t)=>{p-=k;if(t)cons.push(t)};
+  if(s.water==='must'){if(!o.well)stop.push('No backup power for the well pump.');else{
+    if(auto)up(3,'Runs the well pump with no one starting anything.');
+    else if(n===5)up(s.wbat==='yes'?5:s.wbat==='nice'?2:0,'Designed to pump water from its battery, once a test proves it can start the pump.');
+    else{if(s.wbat==='yes')stop.push('Someone has to start the generator for water.');else dn(s.wbat==='nice'?1:0,'Water needs the generator running.')}
+    if(s.gen==='no'&&n!==5&&!auto)dn(4,'No one can start the generator, so there may be no water.');
+    if(s.hp==='more'&&n===5)dn(4,'It was sized for a 1/2 hp pump. A larger one may not start from the battery.')}}
+  else if(s.water){if(!o.well)up(2,'Doesn’t pay for well equipment they don’t need.');else if(n===4)pros.push('Can leave out the well switch, so no electrician is needed.');else if(!auto)dn(n===5?3:2,'Pays for well equipment they don’t need.')}
+  if(wh){if(auto)up(3,'Heats water once a day on a timer.');else stop.push('Can’t run the electric water heater.')}
+  if(hard.length){if(wall)up(2,'Can power house circuits, not only plug-in devices.');else stop.push('Can’t power '+(hard.length>1?'a hardwired furnace or ceiling lights.':hard[0]==='furn'?'a hardwired furnace or boiler.':'ceiling lights.'))}
+  if(s.gap==='no'&&med){if(auto)up(1,'A small battery unit carries medical devices while the generator starts.');else if(n<3)stop.push('Medical devices stop until someone flips a switch.');else up(1,'Devices keep running when the grid drops.')}
+  else if(n<3)dn(1,'Someone has to flip a switch when the power goes out.');
+  if(s.perm==='no'){if(wall)stop.push('Needs permanent wiring.');else if(s.water==='must'&&o.well)dn(2,'The well switch is still permanent, so get the owner’s permission.');else up(2,'Needs no permanent wiring.')}
+  if(s.perm==='less'){if(wall)dn(4,'Needs the most electrician work and permanent equipment.');else up(2,s.water==='must'&&o.well?'Only the well switch is permanent.':'Needs no permanent wiring.')}
+  if(s.move==='yes'||s.move==='maybe'){const k=s.move==='yes'?1:.5;if(wall)dn(4*k,'Can’t easily move to another house.');else up(2*k,'Can move to another house.')}
+  if(s.night==='yes'||s.night==='nice'){const k=s.night==='yes'?1:.4;if(oxy){if(n===1)up(5*k,'Two batteries last about 14 to 15 hours with oxygen and a fridge.');else if(auto)up(5*k,'Runs all night with no one refueling it.');else dn(4*k,'Oxygen and a fridge last about '+(n===5?'6½':'7')+' hours, which may not reach morning.')}else if(n===1||auto)up(1)}
+  if(s.gen==='no'){if(auto)up(6,'No one has to start or refuel it.');else if(n===1)up(3,'Runs longest without a generator.');else dn(1,'Once the battery is empty, nothing refills it.')}
+  if(s.gen==='some'&&auto)up(2,'No one has to start or refuel it.');
+  if(auto){if(s.long==='s')dn(3,'It’s a large system for short outages.');if(s.long==='m'||s.long==='w')up(3,'Runs for days on a large propane tank.');
+   if(s.tank==='big')up(1.5,'The propane tank is already there.');if(s.tank==='small')dn(1.5,'A small tank would limit how long it runs.');if(s.tank==='no')dn(4,'Needs a propane tank and gas line first.');
+   dn(1,'Installation can bring the total to $7,000 to $10,000 or more.');dn(0,'The generator runs the whole outage, using up to about 38 gallons of propane a day.')}
+  if(s.long==='m'||s.long==='w'){if(n===5||n===2||n===1)up(1.5,'Refills in about '+(n===1?'3':'2')+' hours of generator time.');if(n===6)dn(1.5,'Each refill needs about 5 to 6½ hours of generator time.')}
+  if(s.room==='cold'&&n<4)dn(4,'The battery can’t charge in a freezing space.');
+  if(s.room==='no'&&n<4)dn(6,'Has no suitable place to be mounted.');
+  if(s.cords==='no'&&!wall)dn(6,'Needs cords across rooms.');
+  if(s.cords==='few'&&!wall)dn(1.5,'Needs a cord to each device, so placement matters.');
+  if(s.cords==='no'&&wall)up(1,'No cords across the floor.');
+  if(s.lift==='no'&&!wall)dn(n===5?2.5:1.5,'Weighs about '+(n===4?'124':n===5?'200':'170')+' lb, so it would have to stay parked in one place.');
+  if(cart&&s.diy==='no')stop.push('It’s home assembled, not factory made.');
+  if(cart&&s.diy==='rather')dn(3,'It’s home assembled, not factory made.');
+  if(n===4&&s.diy&&s.diy!=='yes')up(3,'Factory made, with nothing to assemble.');
+  const c=costOf(o,s),b=+s.bud;if(b){if(c>b)dn(c>b*2?9:c>b*1.35?6:3,'Parts already run about '+money(c)+', which is over budget.');else up(b<99999?1:0,b<99999?'Parts priced so far fit the budget.':'')}
+  if(s.when==='now'&&n===4)dn(2,'The power station ships in early to mid January at the earliest.');
+  if(s.when==='now'&&wall)dn(auto?3:1.5,auto?'Needs permits, gas work and an electrician first.':'Has to wait for an electrician.');
+  if(el>6561&&n===1)dn(4,'Its EG4 inverter is rated only to 6,561 ft, so it needs a different one.');
+  if(el>8000&&n===2)dn(3,'Its generator’s altitude kit stops at 8,000 ft.');
+  if(el>7000&&(n===1||n===3||n===4||n===5))dn(1,'The Westinghouse generator’s altitude parts are listed only to 7,000 ft.');
+  if(el>7000&&el<=9000&&n===6)up(1,'Its generator has an altitude kit for up to 9,000 ft.');
+  if(el>7000&&auto)up(1,'Needs no altitude parts, and still makes about '+(Math.round(14*(1-.035*el/1000)*10)/10)+' kW here.');
+  if(el>9000&&n===6)dn(1,'Its generator’s altitude kit stops at 9,000 ft.');
+  if(el>9800&&n===4)dn(3,'The power station is rated only to about 9,800 ft.');
+  if(s.top==='cost')up({6:3,2:2,3:1}[n]||0,n===6?'Lowest parts cost of the seven.':'');
+  if(s.top==='auto'&&n>2)up(auto?3:2);if(s.top==='water'&&o.well)up(auto||n===5?3:2);
+  if(s.top==='simple')up({6:2,4:3,5:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:n===1?4:0);
+  return{o,p,pros,cons,stop,c}
+ }).sort((a,b)=>(a.stop.length-b.stop.length)||(b.p-a.p)||(a.c-b.c))
+}
+const level=r=>r.stop.length?'Misses a must-have':r.p>=11?'Strong fit':r.p>=6?'Possible':'Weak fit';
+function flips(s,top){
+ const out=[];for(const q of ALL){if(q.m||q.num||q.id==='bud'||!shown(q,s)||!s[q.id])continue;
+  for(const[v,t]of q.o){if(v===s[q.id]||v==='dk')continue;const r=judge({...s,[q.id]:v})[0];if(r.o.n!==top.o.n&&!r.stop.length){out.push([q.q,t,r.o]);break}}}
+ return out.slice(0,5)}
+function todo(s,top){
+ const t=[],o=top.o,el=parseInt(s.elev)||0,must=s.water==='must';
+ if(hasMed(s))t.push('Ask the medical equipment supplier if the devices can run from this system, then test them on it.');
+ if(must){if(s.volt!=='240')t.push('Confirm the pump’s voltage. The plans assume 240V.');if(!s.wire||s.wire==='dk')t.push('Find out if the pump is 2-wire or 3-wire.');t.push('Write down the pump’s breaker size. '+(o.n===7?'':'The well switch is rated 30A.'));if(o.n===5)t.push('Test the pump on battery with no medical devices plugged in.')}
+ if(o.n===7)t.push('Have the propane supplier confirm the tank and line can feed the generator and furnace together in winter.','Read the water heater’s watts and tank size. The plan assumes 4,500W.','Pick a generator spot clear of windows, doors, deep snow and roof slides.','Get installed quotes that include permits, base, wiring and gas work.');
+ if(el>7000&&[1,3,4,5].includes(o.n))t.push('Ask Westinghouse if the generator can run at '+el.toLocaleString('en-US')+' ft.');
+ if(el>3000&&o.n===6)t.push('Have a mechanic fit the WEN’s altitude kit before the first outage.');
+ if(el>6561&&o.n===1)t.push('Pick a replacement inverter rated for '+el.toLocaleString('en-US')+' ft.');
+ if(el>6561&&[2,3,5,6].includes(o.n))t.push('Ask the inverter maker about '+el.toLocaleString('en-US')+' ft.');
+ if(o.n===4)t.push('Confirm the power station’s stock and ship date.');
+ if(o.n>4)t.push('Have an electrician review the parts first, then check the finished cart.');
+ if(o.n<4)t.push('Get an electrician’s quote. Labor isn’t in the parts cost.');
+ t.push('Add up the watts of everything they want to run.');
+ if(s.fuel?.includes('none')&&o.n!==7)t.push('Settle which fuel to store, and where.');
+ return t}
+function alerts(s,rs){
+ const a=[],top=rs[0];
+ if(top.stop.length)a.push('No option meets every must-have. The closest is shown. '+top.stop.join(' '));
+ if(s.med?.includes('oxy')&&s.cyl&&s.cyl!=='yes')a.push('Arrange backup oxygen with the supplier before relying on any battery. A battery system can fail or run out.');
+ if(!el(s))a.push('The elevation is missing, so altitude limits aren’t counted yet. Add it before relying on this ranking.');
+ if(s.hard?.includes('big'))a.push('None of the seven is sized for electric heat. Version 7 might run a range, but only after a load check.');
+ if(top.o.n===7&&hasMed(s))a.push('Champion’s manual says not to use this generator for life support devices. Keep backup oxygen, and tell the power company someone depends on power.');
+ if(s.water==='must'&&s.volt==='120')a.push('A 120V pump would need different well wiring than these plans show.');
+ if(s.water==='must'&&s.hp==='more')a.push('The plans were sized for a 1/2 hp pump. Recheck the generator and well switch for a larger one.');
+ if(s.gen==='no'&&top.o.n!==7)a.push('Only version 7 starts its own generator. With the others, no one could recharge the battery in a long outage.');
+ return a}
+const lis=a=>a.map(t=>'<li>'+esc(t)+'</li>').join('');
+const ansText=(q,s)=>q.num?(s[q.id]?Number(s[q.id]).toLocaleString('en-US')+' ft':''):q.m?(s[q.id]||[]).map(v=>q.o.find(x=>x[0]===v)?.[1]).filter(Boolean).join(', '):q.o.find(x=>x[0]===s[q.id])?.[1]||'';
+
+function build(){
+ $('nav').innerHTML=Q.map(([id,t])=>`<a href="#${id}">${t} <span id="n-${id}"></span></a>`).join('')+'<a href="#result">Result</a>';
+ $('form').innerHTML=Q.map(([id,t,qs])=>`<section class="q" id="${id}"><h2>${t}</h2>`+qs.map(q=>`<fieldset id="f-${q.id}"><legend>${q.q}</legend>${q.w?`<p class="why">${q.w}</p>`:''}`+(q.num?`<div class="num"><input id="i-${q.id}" type="text" inputmode="numeric" maxlength="6" aria-label="${q.q}"> ft</div>`:`${q.m?'<p class="why">Pick all that apply.</p>':''}<div class="opts">`+q.o.map(([v,l])=>`<button type="button" data-q="${q.id}" data-v="${v}">${l}</button>`).join('')+'</div>')+'</fieldset>').join('')+`<label for="t-${id}">Notes<textarea id="t-${id}" data-note="${id}"></textarea></label></section>`).join('')}
+function fill(){$('label').value=S.label||'';$('i-elev').value=S.elev||'';for(const[id]of Q)$('t-'+id).value=S.notes?.[id]||''}
+function draw(){
+ let left=0,core=0;
+ for(const[id,,qs]of Q){const v=qs.filter(q=>shown(q,S)),d=v.filter(q=>done(q,S)).length;$('n-'+id).textContent=d+'/'+v.length;left+=v.length-d;core+=v.filter(q=>q.core&&!done(q,S)).length}
+ for(const q of ALL)$('f-'+q.id).hidden=!shown(q,S);
+ for(const b of document.querySelectorAll('[data-v]')){const v=S[b.dataset.q];b.setAttribute('aria-pressed',Array.isArray(v)?v.includes(b.dataset.v):v===b.dataset.v)}
+ const rs=judge(S),top=rs[0],o=top.o,ready=!core&&S.med?.length;
+ $('count').textContent=left?left+' question'+(left>1?'s':'')+' left':'Every question is answered';
+ const mx=Math.max(...rs.map(r=>r.p),12);
+ $('ranks').innerHTML=rs.map(r=>`<div class="rank${r.stop.length?' x':''}"><b>${r.o.n}. ${r.o.name}<span>${ready?level(r):''}</span></b><i><u style="width:${Math.max(4,Math.min(100,(r.stop.length?.35:1)*r.p/mx*100))}%"></u></i></div>`).join('');
+ $('best').textContent=!ready?'Answer the key questions first':top.stop.length?`Closest: version ${o.n}, ${o.name}`:`Version ${o.n}: ${o.name}`;
+ const need=ALL.filter(q=>shown(q,S)&&(q.core||q.id==='med')&&!done(q,S));
+ $('lead').textContent=ready?o.d+(left?` ${left} answers are still open, so this could change.`:''):'Still needed: '+need.map(q=>q.q).join(' ');
+ const ls=ready?alerts(S,rs):[];$('alerts').innerHTML=lis(ls);
+ const ox=S.med?.includes('oxy');
+ $('facts').innerHTML=ready?[[money(top.c),'parts priced so far'],[ox?o.ox:o.cp,ox?'oxygen concentrator and fridge':'CPAP, router and lights'],[o.refill,o.n===7?'no one has to run it':'generator refill'],[o.pump,'powers the well pump']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join(''):'';
+ const F=ready?flips(S,top):[];
+ $('pros').innerHTML=ready?lis(top.pros.length?top.pros:['It has fewer drawbacks than the others for these answers.']):lis(['Shown once the key questions are answered.']);
+ $('cons').innerHTML=ready?lis(top.stop.concat(top.cons).length?top.stop.concat(top.cons):['Nothing major from these answers.']):lis(['Shown once the key questions are answered.']);
+ $('flips').innerHTML=ready?lis(F.length?F.map(([q,t,x])=>`“${q}” If the answer were “${t}”, version ${x.n} (${x.name}) would lead.`):['No single answer would change it.']):lis(['Shown once the key questions are answered.']);
+ $('todo').innerHTML=ready?lis(todo(S,top)):lis(['Shown once the key questions are answered.']);
+ $('list').innerHTML=rs.map(r=>`<article><div><h3>${r.o.n}. ${r.o.name}</h3><p class="m">${ready?level(r)+'. ':''}About ${money(r.c)} in parts</p><p><a href="https://claude.ai/artifact/${r.o.url}">Open the slides</a></p></div><div><p>${r.o.d}</p><ul>${r.stop.map(t=>`<li class="no">${esc(t)}</li>`).join('')+r.pros.slice(0,3).map(t=>`<li class="yes">${esc(t)}</li>`).join('')+r.cons.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
+ const w=o.well&&(S.water==='must'||!S.water);
+ for(const[i,on]of[['mWall',o.kind==='wall'],['mTwo',o.two],['mStation',o.kind==='station'],['mCart',o.kind==='cart'],['mWell',w&&o.kind!=='auto'],['wLine',w&&o.kind!=='auto'],['mAuto',o.kind==='auto'],['mGen',o.kind!=='auto']])$(i).style.display=on?'':'none';
+ $('sName').textContent=ready?`Version ${o.n}`:'';$('sSub').textContent=ready?o.name:'';
+ $('barT').textContent=ready?`Leading: ${o.n}. ${o.name}`:`${left} questions left`;
+ $('copy').disabled=false;return{rs,top,ready,F,ls}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}const l=$('outl');if(!l.hidden)l.hidden=true;$('said').textContent=''}
+function summary(){
+ const{rs,top,ready,F,ls}=draw(),L=['Backup power interview'+(S.label?': '+S.label:''),new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),''];
+ if(ready){L.push((top.stop.length?'Closest option: ':'Best fit: ')+`version ${top.o.n}, ${top.o.name}`,`Parts priced so far: ${money(top.c)}`);if(rs[1])L.push(`Next: version ${rs[1].o.n}, ${rs[1].o.name}`);
+  if(ls.length)L.push('','Important',...ls.map(t=>'- '+t));L.push('','Why it fits',...top.pros.map(t=>'- '+t),'','What they give up',...top.stop.concat(top.cons).map(t=>'- '+t),'','Find out before buying',...todo(S,top).map(t=>'- '+t))}
+ else L.push('Not enough answers yet for a recommendation.');
+ for(const[id,t,qs]of Q){L.push('',t);for(const q of qs)if(shown(q,S))L.push(`${q.q} ${ansText(q,S)||'Not answered'}`);if(S.notes?.[id])L.push('Notes: '+S.notes[id])}
+ return L.join('\n')}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const{q,v}=b.dataset,d=ALL.find(x=>x.id===q);
+ if(d.m){let a=S[q]||[];a=a.includes(v)?a.filter(x=>x!==v):v==='none'?['none']:[...a.filter(x=>x!=='none'),v];S[q]=a}else S[q]=S[q]===v?'':v;save();draw()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='label')S.label=t.value;else if(t.id==='i-elev'){S.elev=t.value.replace(/\D/g,'')}else if(t.dataset.note)(S.notes??={})[t.dataset.note]=t.value;else return;save();draw()});
+$('copy').addEventListener('click',async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied'}catch{$('outl').hidden=false;$('out').value=t;$('out').focus();$('out').select()}});
+let sure=0;$('reset').addEventListener('click',e=>{if(!sure){sure=1;e.target.textContent='Tap again to erase these answers';setTimeout(()=>{sure=0;e.target.textContent='Start a new interview'},4000);return}
+ sure=0;e.target.textContent='Start a new interview';if(sent){location.href=location.pathname;return}S=EMPTY();fill();save();draw();scrollTo(0,0)});
+let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(sent)S=sent;if(x&&typeof x==='object')S={...EMPTY(),...x};
+if(sent)$('src').textContent='These answers came from the client’s form. Change any of them and the seven options re-rank.';
+if(bad)$('src').textContent='This link is incomplete, so the answers couldn’t be read. Ask the client to send it again.';
+build();fill();draw();
+}
+</script>
+</body>
+</html>

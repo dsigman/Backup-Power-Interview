@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backup power questions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a24);--ink:light-dark(#17222e,#e8eef4);--soft:light-dark(#4a5968,#a9b8c6);--line:light-dark(#8796a5,#5a7086);--rule:light-dark(#d5dde4,#2b3d4e);--blue:light-dark(#1c5c9e,#7db7ee);--on:light-dark(#fff,#0d1822);--warn:light-dark(#fbe9cc,#3d2f14);--warnink:light-dark(#6b3800,#ffd9a0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+header{background:#17324d;color:#f3f7fa}
+header .wrap{padding-block:22px}
+header h1{font-size:clamp(30px,7vw,42px)}
+header p{margin-top:8px;color:#d3e0eb}
+svg{display:block;width:100%;height:auto;margin-top:18px}
+#prog{padding-top:22px;color:var(--soft);font-weight:500}
+#track{height:8px;border-radius:4px;background:var(--rule);margin-top:8px;overflow:hidden}
+#track i{display:block;height:100%;background:var(--blue)}
+section h2{font-size:32px;margin-top:22px;outline:0}
+fieldset{border:0;border-top:1px solid var(--rule);margin:22px 0 0;padding:20px 0 0}
+section h2+fieldset{border-top:0;margin-top:0}
+legend{float:left;width:100%;padding:0;font-weight:600;font-size:20px;line-height:1.3}legend+*{clear:both}
+.why{color:var(--soft);font-size:17px;padding-top:4px}
+.opts{display:grid;gap:10px;padding-top:12px}
+.opts button{min-height:52px;padding:11px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);text-align:left}
+.opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
+label{display:block;margin-top:24px;font-weight:600;font-size:20px;line-height:1.3}
+input,textarea{display:block;width:100%;min-height:52px;margin-top:8px;padding:11px 14px;font-size:18px;font-weight:400;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:96px}.num{display:flex;align-items:center;gap:10px}.num input{width:140px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:8px;padding:14px 16px;margin-top:20px}
+.go{display:flex;gap:12px;margin:32px 0 12px}
+.act{min-height:54px;padding:12px 22px;border-radius:8px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:600}
+.act.p{background:var(--blue);color:var(--on);flex:1}
+.send{display:grid;gap:12px;margin-top:20px}
+dl{margin:26px 0 0}dt{font-weight:600;border-top:1px solid var(--rule);padding-top:12px;margin-top:12px;line-height:1.35}dd{margin:2px 0 0;color:var(--soft);overflow-wrap:anywhere}
+.edit{border:0;background:none;color:var(--blue);text-decoration:underline;padding:10px 0;min-height:44px}
+.fine{color:var(--soft);font-size:16px;margin:24px 0 48px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Backup power questions</h1>
+<div id="intro"><p>These answers help us plan backup power for your home. There are seven short steps. Skip anything you don’t know.</p>
+<svg viewBox="0 0 600 220" role="img" aria-label="House with a fridge, a bedside medical device, a lamp and a well pump"><path fill="#bcdcf0" d="M0 0h600v220H0z"/><path fill="#9c7350" d="M0 170h600v50H0z"/><path fill="#7fa866" d="M0 164h600v9H0z"/><path fill="#5b4636" d="M70 72L230 14l160 58z"/><path d="M88 72h284v96H88z" fill="#f9fbfc" stroke="#3b4855" stroke-width="3"/><g stroke="#3b4855" stroke-width="3"><rect x="112" y="90" width="40" height="76" rx="4" fill="#dde4eb"/><path d="M112 116h40"/><rect x="206" y="124" width="34" height="42" rx="6" fill="#c6d8e8"/><circle cx="223" cy="139" r="7" fill="#f9fbfc" stroke-width="2"/><path d="M306 122v43m-9 0h18"/><path d="M293 122l7-18h12l7 18z" fill="#f2c230" stroke-width="2"/><path d="M372 150h98v40" fill="none" stroke="#5e3391" stroke-width="5"/><rect x="470" y="156" width="28" height="60" fill="#8dc0e3"/></g><rect x="478" y="182" width="12" height="28" rx="4" fill="#4b5763"/></svg></div>
+</div></header>
+<main class="wrap">
+<div id="prog"><span id="pt"></span><div id="track"><i></i></div></div>
+<form id="form" autocomplete="off"></form>
+<section id="end" hidden><h2 tabindex="-1">Check and send</h2>
+<p id="how" style="margin-top:10px"></p>
+<div class="send"><button type="button" class="act p" id="share">Send my answers</button><button type="button" class="act" id="mail">Email my answers</button><button type="button" class="act" id="copy">Copy my answers</button></div>
+<p id="said" role="status" style="margin-top:12px;font-weight:600"></p>
+<textarea id="out" readonly hidden aria-label="Message to copy"></textarea>
+<dl id="sum"></dl></section>
+<div class="go"><button type="button" class="act" id="back">Back</button><button type="button" class="act p" id="next">Next</button></div>
+<p class="fine">Your answers stay on this device until you send them. The message holds a link with your answers in it, so send it only to the person who gave you this form.</p>
+</main>
+<script>
+// Optional: put your email between the quotes to address every message to you.
+// Or leave it empty and send clients a link that ends in  #to=you@example.com
+const SEND_TO='';
+{
+const $=i=>document.getElementById(i),KEY='backup-client-1';
+const DK=['dk','I don’t know'],well=s=>s.water==='must',med=s=>!!s.med?.some(x=>x!=='none');
+const Q=[
+['medical','Medical and essentials','Anything else that must keep running? List it here.',[
+ {id:'med',m:1,q:'Which medical devices are used at home?',o:[['oxy','Oxygen concentrator'],['cpap','CPAP or BiPAP'],['other','Another medical device'],['none','None']]},
+ {id:'gap',q:'If the power went out, could those devices stop for a few minutes?',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:med},
+ {id:'cyl',q:'Do you have backup oxygen, such as tanks?',o:[['yes','Yes, enough for a night'],['some','Some, but less than a night'],['no','No']],if:s=>s.med?.includes('oxy')},
+ {id:'hard',m:1,q:'Which of these must work in an outage?',w:'These are wired into the house instead of plugged in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','None of these']]}]],
+['water','Water','Anything we should know about the well or water?',[
+ {id:'water',q:'What do you need for water in an outage?',o:[['must','Running water from our well'],['store','Stored water is enough'],['city','We’re not on a well']]},
+ {id:'wbat',q:'Does the well have to work without anyone starting a generator?',o:[['yes','Yes'],['nice','It would be nice'],['no','No, starting a generator is fine']],if:well},
+ {id:'hp',q:'What size is the well pump?',w:'It may be on the control box, the well paperwork or a repair bill.',o:[['half','1/2 hp'],['more','3/4 hp or larger'],DK],if:well},
+ {id:'volt',q:'Is the pump 120V or 240V?',w:'A double-width breaker in the panel usually means 240V.',o:[['240','240V'],['120','120V'],DK],if:well},
+ {id:'wire',q:'Is there a control box for the pump on a wall?',w:'It’s a small gray box, often near the pressure tank.',o:[['3','Yes'],['2','No'],DK],if:well}]],
+['outages','Outages','What have past outages been like?',[
+ {id:'long',q:'How long an outage do you want to be ready for?',o:[['s','Under 6 hours'],['d','6 to 24 hours'],['m','1 to 3 days'],['w','Longer than 3 days']]},
+ {id:'night',q:'Does it have to last a whole night without anyone touching it?',o:[['yes','Yes'],['nice','It would be nice'],['no','No']]},
+ {id:'gen',q:'Could someone start and refuel a generator outdoors, even at night or in snow?',o:[['yes','Yes, always'],['some','Usually'],['no','No']]},
+ {id:'tank',q:'Is there a large propane tank at the house?',o:[['big','Yes, about 500 gallons or more'],['small','Yes, but smaller'],['no','No'],['dk','I don’t know the size']]},
+ {id:'fuel',m:1,q:'Which fuel could you store safely?',o:[['lp','Propane'],['gas','Gasoline'],['none','Neither yet']]}]],
+['house','Your house','Anything we should know about the house or its wiring?',[
+ {id:'elev',num:1,q:'What is the house’s elevation?',w:'Generators lose power as elevation rises. Leave it blank if you’re not sure.'},
+ {id:'perm',q:'Can we add permanent wiring to the house?',o:[['yes','Yes'],['less','As little as possible'],['no','No, or we rent']]},
+ {id:'move',q:'Might you take the system to another house?',o:[['yes','Yes'],['maybe','Maybe'],['no','No']]},
+ {id:'room',q:'Is there indoor space for equipment that stays above freezing?',o:[['yes','Yes'],['cold','Only a cold crawl space or garage'],['no','No']]}]],
+['people','Daily use','Anything else about who lives there and what would be hard for them?',[
+ {id:'cords',q:'Would extension cords across rooms be OK in an outage?',w:'Think about walkers, oxygen tubing, children and pets.',o:[['yes','Yes'],['few','One or two, out of the way'],['no','No, someone could trip']]},
+ {id:'lift',q:'Could someone roll a 125 to 200 lb unit on wheels?',o:[['yes','Yes'],['help','With help'],['no','No']]},
+ {id:'diy',q:'Would you accept a unit built from separate parts, if an electrician checked it?',o:[['yes','Yes'],['rather','I’d rather have factory-made'],['no','No']]}]],
+['money','Budget and timing','Anything else you’d like us to know?',[
+ {id:'bud',q:'What could you spend on equipment?',w:'Installation is extra.',o:[['2500','Under $2,500'],['4000','$2,500 to $4,000'],['6000','$4,000 to $6,000'],['99999','More than $6,000'],['dk','Not sure']]},
+ {id:'when',q:'When do you need it working?',o:[['now','Right away'],['month','Within a month or two'],['later','No rush']]},
+ {id:'top',q:'Which one thing matters most?',o:[['cost','Lowest cost'],['auto','Nothing to do when the power drops'],['water','Running water'],['simple','Least installation'],['run','Longest runtime']]}]]];
+let S={notes:{}},step=0;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.S)({S,step}=x)}catch{}
+S.notes??={};step=Math.min(Math.max(0,step|0),Q.length);
+let to=SEND_TO;try{const h=new URLSearchParams(location.hash.slice(1)).get('to');if(h)to=h}catch{}
+if(!/^[^\s@?&,]+@[^\s@?&,]+\.[a-z]{2,}$/i.test(to))to='';
+const ALL=Q.flatMap(s=>s[3]),shown=q=>!q.if||q.if(S);
+const ans=q=>q.num?(S[q.id]?Number(S[q.id]).toLocaleString('en-US')+' ft':''):(q.m?S[q.id]||[]:[S[q.id]]).map(v=>q.o.find(x=>x[0]===v)?.[1]).filter(Boolean).join(', ');
+$('form').innerHTML=Q.map(([id,t,n,qs],i)=>`<section data-s="${i}"><h2 tabindex="-1">${t}</h2>`+(i?'':`<label for="label">Your name, or a name for the house<input id="label" maxlength="60"></label>`)+qs.map(q=>`<fieldset id="f-${q.id}"><legend>${q.q}</legend>${q.w?`<p class="why">${q.w}</p>`:''}${q.m?'<p class="why">Pick all that apply.</p>':''}`+(q.num?`<div class="num"><input id="elev" inputmode="numeric" maxlength="6" aria-label="${q.q}"> ft</div>`:`<div class="opts">`+q.o.map(([v,l])=>`<button type="button" data-q="${q.id}" data-v="${v}">${l}</button>`).join('')+'</div>')+(q.id==='cyl'?'<p class="warn" id="ox">Please ask your oxygen supplier about backup tanks now. Don’t wait for this plan.</p>':'')+'</fieldset>').join('')+`<label for="t-${id}">${n}<textarea id="t-${id}" data-note="${id}" maxlength="250"></textarea></label></section>`).join('');
+$('label').value=S.label||'';$('elev').value=S.elev||'';for(const[id]of Q)$('t-'+id).value=S.notes[id]||'';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,step}))}catch{}}
+function draw(){
+ const end=step===Q.length;
+ for(const e of document.querySelectorAll('[data-s]'))e.hidden=+e.dataset.s!==step;
+ $('end').hidden=!end;$('intro').hidden=step>0;$('back').hidden=!step;$('next').hidden=end;
+ $('next').textContent=step===Q.length-1?'Check my answers':'Next';
+ $('pt').textContent=end?'Last step':`Step ${step+1} of ${Q.length+1}`;$('track').firstChild.style.width=(step+1)/(Q.length+1)*100+'%';
+ for(const q of ALL)$('f-'+q.id).hidden=!shown(q);
+ $('ox').hidden=!S.cyl||S.cyl==='yes';
+ for(const b of document.querySelectorAll('[data-v]')){const v=S[b.dataset.q];b.setAttribute('aria-pressed',Array.isArray(v)?v.includes(b.dataset.v):v===b.dataset.v)}
+ if(end){
+  const can=!!navigator.share;$('share').hidden=!can||!!to;$('mail').textContent=to?'Email my answers to '+to:'Email my answers';$('mail').classList.toggle('p',!!to||!can);
+  $('how').textContent=to?'Tap the button, then press send in your email app.':'Send this to the person who gave you the form, by text or email.';
+  const d=$('sum');d.textContent='';const row=(a,b)=>{const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;x.textContent=b;d.append(t,x)};
+  row('Name',S.label||'Not given');
+  Q.forEach(([id,t,,qs],i)=>{for(const q of qs)if(shown(q))row(q.q,ans(q)||'Skipped');if(S.notes[id])row('Your note: '+t,S.notes[id]);const x=document.createElement('dd'),b=document.createElement('button');b.type='button';b.className='edit';b.textContent='Change '+t.toLowerCase();b.onclick=()=>go(i);x.append(b);d.append(x)})}
+}
+function go(n){step=n;$('said').textContent='';$('out').hidden=true;save();draw();scrollTo(0,0);document.querySelector(n===Q.length?'#end h2':`[data-s="${n}"] h2`).focus({preventScroll:true})}
+function message(){
+ const d={v:1};if(S.label)d.label=S.label.slice(0,60);for(const q of ALL)if(shown(q)&&S[q.id]?.length)d[q.id]=S[q.id];
+ const n={};for(const[id]of Q)if(S.notes[id])n[id]=S.notes[id].slice(0,250);if(Object.keys(n).length)d.notes=n;
+ const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const u=new URL('review.html',location.href.split(/[?#]/)[0]);u.hash='a='+b;
+ return'Backup power answers'+(S.label?' from '+S.label:'')+'. Open this link to see them:\n\n'+u.href}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const{q,v}=b.dataset;
+ if(ALL.find(x=>x.id===q).m){const a=S[q]||[];S[q]=a.includes(v)?a.filter(x=>x!==v):v==='none'?['none']:[...a.filter(x=>x!=='none'),v]}else S[q]=S[q]===v?'':v;save();draw()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='label')S.label=t.value;else if(t.id==='elev')S.elev=t.value=t.value.replace(/\D/g,'');else if(t.dataset.note)S.notes[t.dataset.note]=t.value;else return;save()});
+$('next').onclick=()=>go(step+1);$('back').onclick=()=>go(step-1);
+$('share').onclick=async()=>{try{await navigator.share({title:'Backup power answers',text:message()});$('said').textContent='Thank you. Check that your message was sent.'}catch(e){if(e.name!=='AbortError')$('said').textContent='That didn’t open. Use Email or Copy instead.'}};
+$('mail').onclick=()=>{location.href='mailto:'+to+'?subject='+encodeURIComponent('Backup power answers'+(S.label?' from '+S.label:''))+'&body='+encodeURIComponent(message().replace(/\n/g,'\r\n'));$('said').textContent='Your email app should open. Press send there.'};
+$('copy').onclick=async()=>{const t=message();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into a text or email.'}catch{$('out').hidden=false;$('out').value=t;$('out').focus();$('out').select()}};
+draw();
+}
+</script>
+</body>
+</html>
