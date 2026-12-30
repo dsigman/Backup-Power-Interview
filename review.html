@@ -192,6 +192,9 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 <h3>Seen on site</h3>
 <p class="why">Tap what’s true. Some findings rule an option out.</p>
 <div id="sites"></div>
+<div id="hwbox"><h3>Hot water from the electric heater</h3>
+<p class="why">As a nice-to-have, it lowers an option’s rank but doesn’t rule it out.</p>
+<div class="opts" role="group" aria-label="How much hot water matters"><button type="button" data-hw="nice">Nice to have</button><button type="button" data-hw="must">Must have</button></div></div>
 <h3>Your verdict on each option</h3>
 <p class="why">Open an option to call it a better fit or a no-go, add an installed quote, or change whether it’s in the presentation.</p>
 <div id="vers"></div>
@@ -321,7 +324,7 @@ function judge(s0){
     if(s.gen==='no'&&!bat&&!auto)dn(4,'No one can start the generator, so there may be no water.');
     if(s.hp==='more'&&n===5)dn(4,'It was sized for a 1/2 hp pump. A larger one may not start from the battery.')}}
   else if(s.water){if(!o.well)up(2,'Doesn’t pay for well equipment they don’t need.');else if(n===4)pros.push('Can leave out the well switch, so no electrician is needed.');else if(!auto&&!whole&&!sta)dn(bat?3:2,'Pays for well equipment they don’t need.')}
-  if(wh){if(auto)up(3,'Heats water once a day on a timer.');else if(whole)up(sun?2.5:2,sun?'Heats water around midday, mostly from the panels.':'Heats water once a day on a timer, using about a third of the battery.');else if(sta)dn(1,'Heats water only around noon on sunny days.');else if(hy){if(s.gen==='no')stop.push('Hot water needs the generator'+(tc?'s':'')+', or it drains half the battery each hour.');else {dn(.5,'Heats water for '+(ws?'about 1 hour':'1 to 2 hours')+' a day, with the pump and microwave off.');if(s.hard.includes('light')&&s.hard.includes('furn')&&s.water==='must'&&tc)dn(1,'Its six-circuit switch has no room left for ceiling lights.')}}else stop.push('Can’t run the electric water heater.')}
+  if(wh){const hm=A(s0).hw==='must',hk=hm?1:.5;if(auto)up(3*hk,'Heats water once a day on a timer.');else if(whole)up((sun?2.5:2)*hk,sun?'Heats water around midday, mostly from the panels.':'Heats water once a day on a timer, using about a third of the battery.');else if(sta)dn(1,'Heats water only around noon on sunny days.');else if(hy){if(s.gen==='no')(hm?t=>stop.push(t):t=>dn(1.5,t))('Hot water needs the generator'+(tc?'s':'')+', or it drains half the battery each hour.');else {dn(.5,'Heats water for '+(ws?'about 1 hour':'1 to 2 hours')+' a day, with the pump and microwave off.');if(s.hard.includes('light')&&s.hard.includes('furn')&&s.water==='must'&&tc)dn(1,'Its six-circuit switch has no room left for ceiling lights.')}}else if(hm)stop.push('Can’t run the electric water heater.');else dn(2,'No hot water from the electric heater during an outage.')}
   if(hard.length){if(wall||sta||hy)up(2,'Can power house circuits, not only plug-in devices.');else stop.push('Can’t power '+(hard.length>1?'a hardwired furnace or ceiling lights.':hard[0]==='furn'?'a hardwired furnace or boiler.':'ceiling lights.'))}
   if(s.gap==='no'&&med){if(auto)up(1,'A small battery unit carries medical devices while the generator starts.');else if(n<3)stop.push('Medical devices stop until someone flips a switch.');else if(sta||hy){up(1,'Oxygen plugged into it keeps running when the grid drops.');dn(.5,'The rest of the house waits until someone switches it over.')}else up(1,'Devices keep running when the grid drops.')}
   else if(n<3)dn(1,'Someone has to flip a switch when the power goes out.');
@@ -471,6 +474,19 @@ function solar(n,s,p=solP(s)){
  return{k,cost:k*p.c,w,su,b,bw:cutBy(w),bs:cutBy(su),hw:Math.min(24,w/L),hs:Math.min(24,su/L),ox}}
 
 // ---------- What was seen on site. Each effect is [change, reason], or a reason alone for a no-go ----------
+// ---------- What an hour of hot water costs: a 4,500W heater, 26 gallons from 50°F to 120°F ----------
+function hotRow(r,s){
+ const n=r.o.n,ox=s.med?.includes('oxy')||!s.med?.length,L=ox?.57:.25,H=(ox?OXH:CPH)[n],lost=4.5/L,what=ox?'oxygen and a fridge':'a CPAP, router and lamps',hf=h=>{const v=Math.round(h*2)/2;return v===1?'1 hour':(v%1?Math.floor(v)+'½':v)+' hours'};
+ const run='Cuts '+what+' from '+hf(H)+' to about '+hf(Math.max(0,H-lost)),gen=REF[n]?'about '+hf(4.5/(L+H*L/REF[n]))+' more generator time':'',mw=s.mw==='yes';
+ const pump=s.water==='must'?mw?'The well pump and microwave have to be off while it heats.':'The well pump has to be off while it heats.':mw?'The microwave has to be off while it heats.':'Other large loads have to be off while it heats.';
+ if(n===7)return['Yes, on a timer','$127 for the timer','No battery time. It burns roughly a gallon of propane.','Nothing else has to go off.'];
+ if(n===9)return['Yes, on a timer','$127 for the timer',run+', or takes '+gen+'.',mw?'Keep the microwave off while it heats.':'Don’t recharge from the generator while it heats.'];
+ if(n===11)return['Yes, on a timer at midday','$127 for the timer','Little on a sunny day. In cloudy spells it '+run.replace(/^C/,'c')+'.','On cloudy winter days, skip it or run the generator.'];
+ if(n===10)return['No. Someone turns it on around noon','No added parts','Little on a sunny day. In cloudy spells it '+run.replace(/^C/,'c')+'.','No hot water on cloudy days, unless the generator runs.'];
+ if(n===12)return['No. Someone turns it on and off','No added parts',run+', or takes '+gen+', with both running.',pump+(s.hard?.includes('light')&&s.hard.includes('furn')&&s.water==='must'?' It also takes the switch space the ceiling lights need.':'')];
+ if(n===13)return['No. Someone turns it on and off','A 30A breaker, still to price',run+', or takes '+gen+'.',pump+' Too much load shuts off everything'+(ox?', oxygen included.':'.')];
+ return null}
+
 const PORT=[1,2,3,4,5,6,8,9,10,11,12,13];
 const each=(ns,v)=>Object.fromEntries(ns.map(n=>[n,v]));
 const SITE=[
@@ -495,7 +511,7 @@ const SITE=[
 const SITES=SITE.flatMap(g=>g[1]);
 const VERD=[['','As ranked'],['up','Better fit'],['down','Weaker fit'],['no','No-go']];
 const NTYPE=[['','Suggested'],['ok','Already covered'],['no','Can’t be met'],['check','Needs checking'],['info','Background only'],['out','Leave out']];
-const blankA=()=>({site:[],v:{},say:'',priv:'',by:'',bud:'',nt:{},sol:{}});
+const blankA=()=>({site:[],v:{},say:'',priv:'',by:'',bud:'',nt:{},sol:{},hw:''});
 const A=s=>({...blankA(),...(s.an||{})});
 const cut=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 // Keep only known fields and lengths, because this can arrive in a link.
@@ -505,6 +521,7 @@ function cleanA(d){
  for(const o of O){const x=d.v?.[o.n];if(!x||typeof x!=='object')continue;const y={};if(VERD.some(v=>v[0]&&v[0]===x.k))y.k=x.k;if(cut(x.w,400))y.w=cut(x.w,400);const q=String(x.q||'').replace(/\D/g,'').slice(0,6);if(q)y.q=q;if(x.i===1||x.i===0)y.i=x.i;if(Object.keys(y).length)a.v[o.n]=y}
  for(const[id]of Q){const x=d.nt?.[id];if(!x||typeof x!=='object')continue;const y={};if(NTYPE.some(v=>v[0]&&v[0]===x.k))y.k=x.k;if(cut(x.t,300))y.t=cut(x.t,300);if(Object.keys(y).length)a.nt[id]=y}
  if(d.sol&&typeof d.sol==='object'){if(d.sol.i===1||d.sol.i===0)a.sol.i=d.sol.i;if(['350','450','pro'].includes(d.sol.p))a.sol.p=d.sol.p}
+ if(d.hw==='must')a.hw='must';
  a.say=cut(d.say,1500);a.priv=cut(d.priv,1500);a.by=cut(d.by,80);a.bud=String(d.bud||'').replace(/\D/g,'').slice(0,6);return a}
 
 // Applies site findings and the reviewer's verdicts to the ranking.
@@ -549,8 +566,8 @@ function reqs(s0,r){
   else add('med',ask,'yes',n<3?'Someone flips a switch first.':'They keep running when the grid drops.')}
  const hd=s.hard||[];
  if(hd.includes('furn'))add('furn','Run the furnace or boiler',plug?'no':'yes',plug?'It’s hardwired, and this option only powers things that plug in.'+(n===5||n===8?' Its 50A outlet could feed the house, but only with an added inlet and transfer switch.':''):'',/hardwired|house circuits/);
- if(hd.includes('light')){const full=tc&&hd.includes('wh')&&hd.includes('furn')&&s.water==='must';add('light','Run ceiling lights',plug?'no':full?'part':'yes',plug?'Ceiling lights are hardwired. Plug-in lamps would have to do.':full?'Its six-circuit switch is full once the pump, water heater, fridge and furnace are on it. Use lamps, or buy a larger switch.':'',/ceiling lights/)}
- if(hd.includes('wh'))add('wh','Heat water once a day',auto||whole?'yes':sta||hy?'part':'no',auto||whole?'':sta?'Only around noon on sunny days.':hy?(ws?'About 1 hour':'1 to 2 hours')+' a day, with the well pump and microwave off.':'It can’t run a 4,500W electric water heater.',/[Hh]eats? water|water heater|Hot water/);
+ if(hd.includes('light')){const full=tc&&hd.includes('wh')&&hd.includes('furn')&&s.water==='must';add('light','Run ceiling lights',plug?'no':full?'part':'yes',plug?'Ceiling lights are hardwired. Plug-in lamps would have to do.':full?'Its six-circuit switch is full once the pump, water heater, fridge and furnace are on it. Lights fit if you skip hot water.':'',/ceiling lights/)}
+ if(hd.includes('wh'))add('wh',a.hw==='must'?'Heat water once a day':'Optional hot water once a day',auto||whole?'yes':sta||hy?'part':'no',auto||whole?'':sta?'Only around noon on sunny days.':hy?(ws?'About 1 hour':'1 to 2 hours')+' a day, with the well pump and microwave off.':'This plan can’t run a 4,500W electric water heater.',/[Hh]eats? water|water heater|Hot water/);
  if(hd.includes('big'))add('big','Run electric heat or a range',auto?'check':'no',auto?'It might run a range, but only after a load check. It isn’t sized for electric heat.':'It isn’t sized for electric heat or a range.');
  if(s.mw==='yes')add('mw','Use a microwave',n===2||n===6?'part':'yes',n===2?'Other kitchen devices must be off.':n===6?'Not while its small generator is running.':'',/microwave can’t|room for a microwave/);
  if(s.water==='must'){const byBat=s.wbat==='yes',ask=byBat?'Running water with no one starting a generator':'Running water from the well';
@@ -738,7 +755,7 @@ function buildDeck(s,pics){
   const show=inc,none=ids.filter(q=>show.every(r=>get(r,q.id).st!=='yes'));
   if(none.length&&show.length>1){const hard=none.filter(q=>show.every(r=>['no','part'].includes(get(r,q.id).st))),mix=none.filter(q=>!hard.includes(q));
    const best=q=>q.id==='bud'?[...show].sort((p,z)=>TT.get(p.o.n).lo-TT.get(z.o.n).lo)[0]:[...show].sort((p,z)=>['part','check','no'].indexOf(get(p,q.id).st)-['part','check','no'].indexOf(get(z,q.id).st))[0];
-   const row=(q,h)=>{const r=best(q),g=get(r,q.id),r2=h?null:show.find(z=>z!==r&&get(z,q.id).st==='check'&&get(z,q.id).why!==g.why);return[{t:q.ask,b:1},{t:h?'Can’t be fully met':'Not confirmed yet',b:1,c:h?BAD:BLUE},q.id.startsWith('m-')?g.why:'Closest: '+low(r)+'. '+g.why+(r2?' '+nm(r2)+': '+get(r2,q.id).why:'')+(q.id==='bud'&&near?' Version '+near.o.n+' ('+low(near)+') could come closer, at '+totalText(TT.get(near.o.n)).toLowerCase()+'.'+(near.stop.length?' What it misses: '+near.stop.join(' '):''):'')]};
+   const row=(q,h)=>{const r=best(q),g=get(r,q.id),r2=h?null:show.find(z=>z!==r&&get(z,q.id).st==='check'&&get(z,q.id).why!==g.why);return[{t:q.ask,b:1},{t:h?'Can’t be fully met':'Not confirmed yet',b:1,c:h?BAD:BLUE},q.id.startsWith('m-')?g.why:'Closest: '+low(r)+'. '+g.why+(r2?' '+nm(r2)+': '+get(r2,q.id).why:'')+(q.id==='bud'&&near?' Version '+near.o.n+' ('+low(near)+') could come closer, at '+totalText(TT.get(near.o.n)).toLowerCase()+'.'+(m=>m?' What it can’t do: '+m+'.':'')(bad(near.o.n).filter(q=>q.st==='no'&&q.id!=='bud').map(q=>q.ask.replace(/^./,m=>m.toLowerCase())).join('; ')):'')]};
    table('Requests none of these options fully meets',['What you asked for','Where it stands','Why'],[...hard.map(q=>row(q,1)),...mix.map(q=>row(q,0))],[4,2.2,5.93])}
  }
 
@@ -747,7 +764,7 @@ function buildDeck(s,pics){
   const o=r.o,t=TT.get(o.n),q=RQ.get(o.n),els=[],fl=5.3;
   if(pics[o.n])els.push({k:'i',x:X0,y:1.5,w:fl,h:2.65,d:pics[o.n],alt:'Drawing of the '+low(r)});
   let y=pics[o.n]?4.3:1.5;const dh=hgt(o.d,fl,14);els.push(T(X0,y,fl,dh,o.d,14));y+=dh+.15;
-  for(const[k,v]of[[s.med?.includes('oxy')||!s.med?.length?'Oxygen and fridge':'CPAP and lights',s.med?.includes('oxy')||!s.med?.length?o.ox:o.cp],['Refill',refill(r)],['When the power drops',o.sw],['Well pump',o.pump]]){const h=hgt(v,fl-2.2,14,1);els.push(T(X0,y,2.1,.24,k,14,{c:SOFT}),T(X0+2.2,y,fl-2.2,h,v,14,{b:1}));y+=h+.07}
+  for(const[k,v]of[[s.med?.includes('oxy')||!s.med?.length?'Oxygen and fridge':'CPAP and lights',s.med?.includes('oxy')||!s.med?.length?o.ox:o.cp],['Refill',refill(r)],['When the power drops',o.sw],['Well pump',o.pump],...(s.hard?.includes('wh')?[['Hot water',hotRow(r,s)?hotRow(r,s)[0].replace('No. Someone turns it on and off','Turned on and off by hand').replace('No. Someone turns it on around noon','By hand, around noon'):'None in an outage']]:[])]){const h=hgt(v,fl-2.2,14,1);els.push(T(X0,y,2.1,.24,k,14,{c:SOFT}),T(X0+2.2,y,fl-2.2,h,v,14,{b:1}));y+=h+.07}
   const rows=t.parts.map(p=>[p[0]+': '+p[1],{t:money(Math.round(p[2])),a:'r'}]);
   rows.push([{t:'Parts priced so far',b:1},{t:'About '+money(Math.round(t.sum)),b:1,a:'r'}]);
   if(t.build&&!t.q)rows.push(['Build fee: assembly, testing and 50A outlet setup',{t:money(t.build),a:'r'}]);
@@ -763,6 +780,16 @@ function buildDeck(s,pics){
   if(o.n===7)cons.push('It needs regular oil changes and service.','If it breaks down, only the small battery unit is left.');
   if(['cart'].includes(o.kind)&&s.diy!=='rather')cons.push('It’s custom built, so an electrician has to check it.');
   cols(nm(r)+': pros, cons and gaps',[{head:'Advantages',c:GOOD,items:(pros.length?pros:['It has fewer drawbacks than the others for these answers.']).map(you)},{head:'Disadvantages',c:AMB,items:(cons.length?cons:['Nothing major beyond the gaps listed here.']).map(you)},{head:'What it can’t fully do',c:BAD,w:short.length>6?2.2:1.55,items:short.length?short.map(gap):['It meets every request.']}])}
+
+ // 6a. The cost of hot water, for every option still possible
+ if(s.hard?.includes('wh')&&inc.length){
+  const can=[...inc,...rs.filter(r=>!inc.includes(r)&&!r.no.length&&(!r.stop.length||r===near))],rows=can.map(r=>[r,hotRow(r,s)]),ox=s.med?.includes('oxy')||!s.med?.length,eq=Math.round(4.5/(ox?.57:.25)),what=ox?'oxygen and a fridge':'a CPAP, router and lamps';
+  rows.sort((p,q)=>!p[1]-!q[1]);
+  table('What hot water costs with each option',['Option','Works by itself?','Added parts','What one hour a day takes','What else it costs you'],rows.map(([r,h])=>[{t:r.o.n+'. '+nm(r)+(inc.includes(r)?'':' (not on the short list)'),b:1},...(h?[{t:h[0],b:1,c:/^Yes/.test(h[0])?GOOD:AMB},...h.slice(1)]:[{t:'No hot water',b:1,c:BAD},'None','Nothing','The heater stays off until the grid returns.'])]),[2.5,1.9,1.6,3.25,2.88],{bot:6.3,after:y=>[T(X0,y,CW,.5,'One hour heats about 26 gallons from 50°F to 120°F, assuming a 4,500W heater. A full 50-gallon tank of cold water takes about two hours, so double these costs.',14,{c:SOFT})]});
+  const self=can.filter(r=>[7,9,11].includes(r.o.n)).map(r=>low(r)),hand=can.filter(r=>[10,12,13].includes(r.o.n)).map(r=>low(r)),none=rows.filter(x=>!x[1]).map(x=>x[0]),and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0],has=n=>can.some(r=>r.o.n===n);
+  cols('Is hot water worth it?',[
+   {head:'What you get and give up',c:NAVY,items:['One hour gives about 26 gallons at 120°F, or roughly two 8-minute showers.','It takes about 4.5 kWh. That would run '+what+' for about '+eq+' hours.',...(self.length?['Only the '+and(self)+' can do it with no one switching anything.'+(self.length>1&&has(7)?' The propane generator is the only one that doesn’t use up a battery.':'')]:[]),...(hand.length?['With the '+and(hand)+', someone has to turn it on, turn it off and watch the battery.']:[])]},
+   {head:'If you skip it',c:GOOD,items:[...(can.some(r=>[9,12,13].includes(r.o.n))?['Battery options run '+what+' about '+eq+' hours longer for each hour you don’t heat water.']:[]),...(has(12)&&s.hard.includes('light')&&s.hard.includes('furn')&&s.water==='must'?['The hand truck with two generators has room on its switch for ceiling lights.']:[]),...none.map(r=>'The '+low(r)+' stays possible, at '+totalText(TT.get(r.o.n)).replace(/^A/,'a')+(TT.get(r.o.n).q?'.':' installed.')),'You can still wash. Heating 3 gallons in a kettle takes about 0.5 kWh, or about '+(ox?'1 hour':'2 hours')+' of running '+what+'.','Water already in the tank stays warm for a while, so use it first.']}])}
 
  // 6b. Future solar upgrades
  const P=solP(s),solN=solOn(s)?inc.filter(r=>SETS[r.o.n]):[];
@@ -847,6 +874,7 @@ function drawA(rs,ready){
  for(const r of rs){const n=r.o.n,t=total(r,S);$('vt-'+n).textContent=ready?level(r)+(on(n)?', in the presentation':''):'';$('vt-'+n).className=r.no.length?'bad':'';
   const why=[...r.no,...r.stop].join(' ');$('vr-'+n).textContent=totalText(t)+(t.q?'. ':' installed. ')+budText(t)+(why?' '+why:'')}
  for(const n of rows){const d=$('ns-'+n.id);if(d)d.innerHTML=n.out?'<p class="why">Left out of the presentation.</p>':n.hits.map(h=>`<p class="why">${{ok:'Already covered',no:'Can’t be met',check:'Needs checking',info:'Background'}[h[0]]}: ${esc(h[1])}</p>`).join('')+(n.open?'<p class="need">I couldn’t match this note to anything. Pick how to handle it.</p>':'')}
+ $('hwbox').hidden=!S.hard?.includes('wh');for(const b of document.querySelectorAll('[data-hw]'))b.setAttribute('aria-pressed',(a.hw==='must')===(b.dataset.hw==='must'));
  $('an-sol').checked=solOn(S);$('an-pan').disabled=!solOn(S);
  const h=heard(a.say+'\n'+a.priv).filter(x=>(a.v[x.n]?.k||'')!==x.k);
  $('heard').innerHTML=h.map(x=>`<button type="button" data-hear="${x.n}" data-k="${x.k}" data-w="${esc(x.w)}">Mark version ${x.n} ${{no:'a no-go',up:'a better fit',down:'a weaker fit'}[x.k]}</button>`).join('');$('heardT').hidden=!h.length;
@@ -880,7 +908,8 @@ function encode(){const d={v:1};if(S.label)d.label=S.label;for(const q of ALL)if
 function initA(){
  buildA();
  $('analysis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.site)setA(a=>{a.site=a.site.includes(d.site)?a.site.filter(x=>x!==d.site):[...a.site,d.site]});
+  if(d.hw)setA(a=>{a.hw=d.hw==='must'?'must':''});
+  else if(d.site)setA(a=>{a.site=a.site.includes(d.site)?a.site.filter(x=>x!==d.site):[...a.site,d.site]});
   else if(d.verd)setA(a=>{const v=a.v[d.verd]={...a.v[d.verd]};if(d.k)v.k=d.k;else delete v.k;if(d.k==='no'||d.k==='up')delete v.i});
   else if(d.hear){setA(a=>{const v=a.v[d.hear]={...a.v[d.hear],k:d.k};delete v.i;if(!v.w)v.w=d.w});$('vw-'+d.hear).value=A(S).v[d.hear].w}
   else if(d.nt)setA(a=>{const v=a.nt[d.nt]={...a.nt[d.nt]};if(d.k)v.k=d.k;else delete v.k});
