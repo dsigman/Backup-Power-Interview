@@ -39,7 +39,7 @@ header input::placeholder{color:#a9bfd2;font-weight:400;opacity:1}
 <header><div class="wrap">
 <div>
 <h1>Backup power interview</h1>
-<p id="src">Tap the answers as you talk. The eleven builds re-rank as you go. Tap an answer again to clear it.</p>
+<p id="src">Tap the answers as you talk. The twelve builds re-rank as you go. Tap an answer again to clear it.</p>
 <label for="label">Name this interview (optional)
 <input id="label" type="text" maxlength="60" autocomplete="off" placeholder="House or job name"></label>
 </div>
@@ -228,7 +228,7 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 <textarea id="lo" readonly hidden aria-label="Link with your analysis"></textarea>
 </div></div>
 <dialog id="show" aria-label="Presentation"><div id="stage"></div><nav aria-label="Slides"><button type="button" id="prev">Back</button><span id="pos"></span><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></nav></dialog>
-<div id="six" class="wrap"><h2>All eleven builds, in four designs</h2><p>To compare them hour by hour, <a href="https://claude.ai/artifact/QxaR5eGcHmarE5LMzJpHko">open the outage simulator</a>.</p><div id="list" style="margin-top:16px"></div>
+<div id="six" class="wrap"><h2>All twelve builds, in four designs</h2><p>To compare them hour by hour, <a href="https://claude.ai/artifact/QxaR5eGcHmarE5LMzJpHko">open the outage simulator</a>.</p><div id="list" style="margin-top:16px"></div>
 <p class="fine">Costs are parts priced as of December 26 to 30, 2026, before tax, shipping, labor and the parts still to price. H10’s cart prices are from November 15. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries, or 32 kWh in B32 and B32-S. P18-WS and B32-S use the outage simulator’s winter figures, and their panel prices are estimates. Recharge points assume a 20% reserve, or the power station’s own limit in P5. G14 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
 <div id="bar"><span id="barT"></span><a href="#result">See result</a></div>
 
@@ -245,6 +245,7 @@ const O=[
  {n:9,id:'B32',cat:'B',name:'Large built-in battery',kind:'whole',two:1,well:1,ox:'About 38 hours',cp:'More than 3 days',refill:'About 8 hours',sw:'Automatic',pump:'Battery, by itself',url:'EyfwVdYqUfyg7v5ojNqq8z',d:'A 32 kWh battery and 10kW inverter wired to a backup panel. It runs the furnace, well pump, lights and hot water once a day.'},
  {n:11,id:'B32-S',cat:'B',name:'Large built-in battery with solar',kind:'whole',sun:1,two:1,well:1,ox:'48 hours or more',cp:'More than 3 days',refill:'About 8 hours',sw:'Automatic',pump:'Battery, by itself',url:'GscyMiLnBqnaw9Fw4RFq9p',d:'The large built-in battery (B32) with nine solar panels on ground stands. The sun refills the battery on most days, and the generator is a winter backup.'},
  {n:4,id:'P5',cat:'P',name:'Portable power station',kind:'station',well:1,ox:'About 7 hours',cp:'About 20 hours',refill:'4 to 5 hours',sw:'Automatic',pump:'Generator',url:'Lg6KkrZ89Q1mHX9Rv2vYHM',d:'A factory-made unit on wheels. Devices plug in, and the generator runs the well pump.'},
+ {n:14,id:'P5-W',cat:'P',name:'Small wired-in power station',kind:'station',well:1,ox:'About 7 hours',cp:'About 20 hours',refill:'4 to 5 hours',sw:'Oxygen instant, the rest by hand',pump:'Battery, after a test',url:'B1ovrxRJWMvFv9Sc7Fw8TP',d:'A factory-made station with one battery. A 30A cord feeds a ten-circuit switch, so the furnace, lights and well pump work. A second battery can be added later, which makes it P10-W.'},
  {n:13,id:'P10-W',cat:'P',name:'Wired-in power station',kind:'station',two:1,well:1,ox:'14 to 15 hours',cp:'About 40 hours',refill:'8 to 9 hours',sw:'Oxygen instant, the rest by hand',pump:'Battery, after a test',url:'B1ovrxRJWMvFv9Sc7Fw8TP',d:'A factory-made station with one extra battery. A 30A cord feeds a ten-circuit switch, so the furnace, lights, well pump and water heater work.'},
  {n:10,id:'P18-WS',cat:'P',name:'Large power station with solar',kind:'station',sun:1,well:1,ox:'30 hours or more',cp:'About 3 days or more',refill:'About 6½ hours',sw:'Oxygen instant, the rest by hand',pump:'Battery, after one switch',url:'XyFR163YHodzichJkuHSwY',d:'A factory-made 18.4 kWh station on wheels that nine ground panels refill. It feeds the house’s own panel through one inlet, so the furnace, lights and well pump work.'},
  {n:5,id:'H5',cat:'H',name:'Small hand truck',kind:'cart',well:1,ox:'About 6½ hours',cp:'About 17 hours',refill:'About 2 hours',sw:'Automatic',pump:'Battery or generator',url:'Haypv43w5JFRMffuMPbXgf',d:'A custom-built 240V cart with one battery. It can run plug-in devices, and the well pump from its battery.'},
@@ -322,7 +323,7 @@ function judge(s0){
  const s={};for(const q of ALL)if(shown(q,s0))s[q.id]=s0[q.id];
  const el=parseInt(s.elev)||0,hard=(s.hard||[]).filter(x=>x==='furn'||x==='light'),wh=s.hard?.includes('wh'),oxy=s.med?.includes('oxy'),med=hasMed(s);
  return O.map(o=>{
-  let p=10;const pros=[],cons=[],stop=[],n=o.n,auto=n===7,whole=n===9||n===11,sta=n===10,sun=!!o.sun,tc=n===12,ws=n===13,hy=tc||ws,wall=n<4||auto||whole,cart=n===5||n===6||n===8||tc,bat=n===5||n===8||hy||whole||sta;
+  let p=10;const pros=[],cons=[],stop=[],n=o.n,auto=n===7,whole=n===9||n===11,sta=n===10,sun=!!o.sun,tc=n===12,ws=n===13||n===14,hy=tc||ws,two=tc||n===13,wall=n<4||auto||whole,cart=n===5||n===6||n===8||tc,bat=n===5||n===8||hy||whole||sta;
   const up=(k,t)=>{p+=k;if(t)pros.push(t)},dn=(k,t)=>{p-=k;if(t)cons.push(t)};
   if(s.water==='must'){if(!o.well)stop.push('No backup power for the well pump.');else{
     if(auto)up(3,'Runs the well pump with no one starting anything.');
@@ -331,7 +332,7 @@ function judge(s0){
     if(s.gen==='no'&&!bat&&!auto)dn(4,'No one can start the generator, so there may be no water.');
     if(s.hp==='more'&&n===5)dn(4,'It was sized for a 1/2 hp pump. A larger one may not start from the battery.')}}
   else if(s.water){if(!o.well)up(2,'Doesn’t pay for well equipment they don’t need.');else if(n===4)pros.push('Can leave out the well switch, so no electrician is needed.');else if(!auto&&!whole&&!sta)dn(bat?3:2,'Pays for well equipment they don’t need.')}
-  if(wh){const hm=A(s0).hw==='must',hk=hm?1:.5;if(auto)up(3*hk,'Heats water once a day on a timer.');else if(whole)up((sun?2.5:2)*hk,sun?'Heats water around midday, mostly from the panels.':'Heats water once a day on a timer, using about a third of the battery.');else if(sta)dn(1,'Heats water only around noon on sunny days.');else if(hy){if(s.gen==='no')(hm?t=>stop.push(t):t=>dn(1.5,t))('Hot water needs the generator'+(tc?'s':'')+', or it drains half the battery each hour.');else {dn(.5,'Heats water for '+(ws?'about 1 hour':'1 to 2 hours')+' a day, with the pump and microwave off.');if(s.hard.includes('light')&&s.hard.includes('furn')&&s.water==='must'&&tc)dn(1,'Its six-circuit switch has no room left for ceiling lights.')}}else if(hm)stop.push('Can’t run the electric water heater.');else dn(2,'No hot water from the electric heater during an outage.')}
+  if(wh){const hm=A(s0).hw==='must',hk=hm?1:.5;if(auto)up(3*hk,'Heats water once a day on a timer.');else if(whole)up((sun?2.5:2)*hk,sun?'Heats water around midday, mostly from the panels.':'Heats water once a day on a timer, using about a third of the battery.');else if(n===14)(hm?t=>stop.push(t):t=>dn(2,t))('One battery is too small to heat water.');else if(sta)dn(1,'Heats water only around noon on sunny days.');else if(hy){if(s.gen==='no')(hm?t=>stop.push(t):t=>dn(1.5,t))('Hot water needs the generator'+(tc?'s':'')+', or it drains half the battery each hour.');else {dn(.5,'Heats water for '+(ws?'about 1 hour':'1 to 2 hours')+' a day, with the pump and microwave off.');if(s.hard.includes('light')&&s.hard.includes('furn')&&s.water==='must'&&tc)dn(1,'Its six-circuit switch has no room left for ceiling lights.')}}else if(hm)stop.push('Can’t run the electric water heater.');else dn(2,'No hot water from the electric heater during an outage.')}
   if(hard.length){if(wall||sta||hy)up(2,'Can power house circuits, not only plug-in devices.');else stop.push('Can’t power '+(hard.length>1?'a hardwired furnace or ceiling lights.':hard[0]==='furn'?'a hardwired furnace or boiler.':'ceiling lights.'))}
   if(s.gap==='no'&&med){if(auto){if(addOn('med',7,s0))up(1,'A plug-in battery carries medical devices while the generator starts.');else stop.push('Medical devices stop while the generator starts.')}else if(n<3)stop.push('Medical devices stop until someone flips a switch.');else if(sta||hy){up(1,'Oxygen plugged into it keeps running when the grid drops.');dn(.5,'The rest of the house waits until someone switches it over.')}else up(1,'Devices keep running when the grid drops.')}
   else if(auto&&med&&!addOn('med',7,s0))dn(.5,'Everything goes off for a short time while the generator starts, medical devices included.');
@@ -339,16 +340,16 @@ function judge(s0){
   if(s.perm==='no'){if(sta)stop.push('Needs an inlet and interlock on the main panel.');else if(wall)stop.push('Needs permanent wiring.');else if(hy)dn(3,'The transfer switch is permanent, so get the owner’s permission.');else if(s.water==='must'&&o.well)dn(2,'The well switch is still permanent, so get the owner’s permission.');else up(2,'Needs no permanent wiring.')}
   if(s.perm==='less'){if(wall)dn(4,'Needs the most electrician work and permanent equipment.');else if(hy)up(1,'The '+(ws?'station':'cart')+' moves. Only the transfer switch and inlet are permanent.');else if(sta)up(1.5,'One inlet and an interlock are the only wiring.');else up(2,s.water==='must'&&o.well?'Only the well switch is permanent.':'Needs no permanent wiring.')}
   if(s.move==='yes'||s.move==='maybe'){const k=s.move==='yes'?1:.5;if(wall)dn(4*k,'Can’t easily move to another house.');else up(2*k,'Can move to another house.')}
-  if(s.night==='yes'||s.night==='nice'){const k=s.night==='yes'?1:.4;if(oxy){if(n===1)up(5*k,'Two batteries last about 14 to 15 hours with oxygen and a fridge.');else if(n===8||hy)up((ws?5:4)*k,'Two batteries last about '+(ws?'14 to 15':tc?'13':'12')+' hours with oxygen and a fridge.');else if(whole||sta)up(5*k,'Oxygen and a fridge last about '+(sta?'30':sun?'48':'38')+' hours'+(sun?', even under winter clouds.':'.'));else if(auto)up(5*k,'Runs all night with no one refueling it.');else dn(4*k,'Oxygen and a fridge last about '+(n===5?'6½':'7')+' hours, which may not reach morning.')}else if(n===1||n===8||hy||whole||sta||auto)up(1)}
-  if(s.gen==='no'){if(auto)up(6,'No one has to start or refuel it.');else if(sun)up(sta?4.5:5.5,'The sun refills it, except in a long cloudy winter spell.');else if(whole)up(4,'Runs long without a generator, about 38 hours with oxygen and a fridge.');else if(n===1)up(3,'Runs 14 to 15 hours without a generator.');else if(n===8||hy)up(2,'Runs about '+(ws?'14 to 15':tc?'13':'12')+' hours before it needs a generator.');else dn(1,'Once the battery is empty, nothing refills it.')}
+  if(s.night==='yes'||s.night==='nice'){const k=s.night==='yes'?1:.4;if(oxy){if(n===1)up(5*k,'Two batteries last about 14 to 15 hours with oxygen and a fridge.');else if(n===8||two)up((ws?5:4)*k,'Two batteries last about '+(ws?'14 to 15':tc?'13':'12')+' hours with oxygen and a fridge.');else if(whole||sta)up(5*k,'Oxygen and a fridge last about '+(sta?'30':sun?'48':'38')+' hours'+(sun?', even under winter clouds.':'.'));else if(auto)up(5*k,'Runs all night with no one refueling it.');else dn(4*k,'Oxygen and a fridge last about '+(n===5?'6½':'7')+' hours, which may not reach morning.')}else if(n===1||n===8||two||whole||sta||auto)up(1)}
+  if(s.gen==='no'){if(auto)up(6,'No one has to start or refuel it.');else if(sun)up(sta?4.5:5.5,'The sun refills it, except in a long cloudy winter spell.');else if(whole)up(4,'Runs long without a generator, about 38 hours with oxygen and a fridge.');else if(n===1)up(3,'Runs 14 to 15 hours without a generator.');else if(n===8||two)up(2,'Runs about '+(ws?'14 to 15':tc?'13':'12')+' hours before it needs a generator.');else dn(1,'Once the battery is empty, nothing refills it.')}
   if(tc&&s.gen==='some')up(.5,'The generators start from a phone or a button, not only a pull cord.');
-  if(ws&&(s.long==='m'||s.long==='w')){up(1,'If the station fails, the generator can feed the same switch.');dn(1.5,'A full refill takes about 8 to 9 hours of generator time.')}
+  if(ws&&(s.long==='m'||s.long==='w')){up(1,'If the station fails, the generator can feed the same switch.');dn(n===14?0:1.5,'A full refill takes about '+(n===14?'4 to 5':'8 to 9')+' hours of generator time.')}
   if(tc&&(s.long==='m'||s.long==='w')){up(1.5,'If one generator fails, the other still covers oxygen and the fridge.');dn(1,'A full refill takes about 6½ hours with both generators.')};
   if(s.gen==='some'&&auto)up(2,'No one has to start or refuel it.');
   if(s.gen==='some'&&sun)up(1.5,'Needs the generator mainly in winter.');
   if(sun){if(s.sun==='no')stop.push('There’s no sunny ground for its nine panels.');else if(s.sun==='some')dn(2,'Shade would cut what the panels make.');else if(s.sun==='yes')up(1.5,'The yard has room for its panels.');
    if(s.long==='m'||s.long==='w')up(3,'Sunny days refill it, so the generator may not run at all from spring to fall.');dn(.5,'The panels need snow cleared and must come down before high wind.')}
-  if(sta)dn(+s.bud?0:2,'Highest parts cost of all eleven.');
+  if(sta)dn(+s.bud?0:2,'Highest parts cost of them all.');
   if(sta){if(s.long==='s')dn(3,'It’s a large system for short outages.');dn(s.when==='now'?4:1,'It was sold out on December 27.')}
   if(auto){if(s.long==='s')dn(3,'It’s a large system for short outages.');if(s.long==='m'||s.long==='w')up(3,'Runs for days on a large propane tank.');
    if(s.tank==='big')up(1.5,'The propane tank is already there.');if(s.tank==='small')dn(1.5,'A small tank would limit how long it runs.');if(s.tank==='no')dn(4,'Needs a propane tank and gas line first.');
@@ -366,7 +367,7 @@ function judge(s0){
   if((n===8||tc)&&s.lift!=='no')dn(tc?1.2:1.5,'Weighs about '+(tc?'260':'310')+' lb, so moving it may take two people.');
   if(s.cords==='no'&&wall)up(1,'No cords across the floor.');
   if(s.lift==='no'&&sta)dn(1,'Its pieces weigh 70 to 116 lb, so someone else has to set it up.');
-  if(s.lift==='no'&&ws)dn(1,'Its two pieces weigh about 124 and 90 lb, so someone else has to set it up.');
+  if(s.lift==='no'&&ws)dn(1,(n===14?'It weighs about 124 lb':'Its two pieces weigh about 124 and 90 lb')+', so someone else has to set it up.');
   if(s.lift==='no'&&!wall&&!sta&&!ws)dn(n===8?4:tc?3.5:n===5?2.5:1.5,'Weighs about '+(n===4?'124':n===5?'200':n===8?'310':tc?'260':'170')+' lb, so it would have to stay parked in one place.');
   if(cart&&s.diy==='no')stop.push('It’s custom built, not factory made.');
   if(cart&&s.diy==='rather')dn(3,'It’s custom built, not factory made.');
@@ -390,9 +391,9 @@ function judge(s0){
   if(s.mon?.includes('away')){if(auto)dn(3,'No one can check it from away without added equipment.');else if(n===3||n===6||tc||whole)up(.5);else up(1,'Family can check it from anywhere while the house has internet.')}
   if(s.mon?.includes('scr')&&(n===4||sta||ws))up(2,'One screen shows watts, charge and time left.');
   if(s.mon?.includes('none')&&auto)up(2,'Needs the least checking.');
-  if(s.top==='cost')up({4:3,3:2,5:1}[n]||0,n===4?'Lowest likely total of all eleven.':'');
+  if(s.top==='cost')up({4:3,14:2,3:2,5:1}[n]||0,n===4?'Lowest likely total of them all.':'');
   if(s.top==='auto'&&n>2)up(auto?3:sta||hy?1:2);if(s.top==='water'&&o.well)up(auto||bat?3:2);
-  if(s.top==='simple')up({6:2,4:3,5:1,10:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:sun?5:n===1||whole||ws?4:n===8||hy?3:0);
+  if(s.top==='simple')up({6:2,4:3,5:1,10:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:sun?5:n===1||whole||n===13?4:n===8||hy?3:0);
   return{o,p,pros,cons,stop,c}
  }).sort((a,b)=>(a.stop.length-b.stop.length)||(b.p-a.p)||(a.c-b.c))
 }
@@ -405,7 +406,7 @@ function todo(s,top){
  if(hasMed(s))t.push('Ask the medical equipment supplier if the devices can run from this system, then test them on it.');
  if(must){if(s.volt!=='240')t.push('Confirm the pump’s voltage. The plans assume 240V.');if(!s.wire||s.wire==='dk')t.push('Find out if the pump is 2-wire or 3-wire.');t.push('Write down the pump’s breaker size. '+(o.n===7||o.n>8?'':'The well switch is rated 30A.'));if(o.n===5||o.n>7)t.push('Test the pump on battery with no medical devices plugged in.')}
  if(o.n===7)t.push('Have the propane supplier confirm the tank and line can feed the generator and furnace together in winter.','Read the water heater’s watts and tank size. The plan assumes 4,500W.','Pick a generator spot clear of windows, doors, deep snow and roof slides.','Get installed quotes that include permits, base, wiring and gas work.');
- if(el>7000&&[1,3,4,5,8,9,10,11,13].includes(o.n))t.push('Ask Westinghouse if the generator can run at '+el.toLocaleString('en-US')+' ft.');
+ if(el>7000&&[1,3,4,5,8,9,10,11,13,14].includes(o.n))t.push('Ask Westinghouse if the generator can run at '+el.toLocaleString('en-US')+' ft.');
  if(el>3000&&o.n===6)t.push('Have a mechanic fit the WEN’s altitude kit before the first outage.');
  if(el>6561&&o.n===1)t.push('Pick a replacement inverter rated for '+el.toLocaleString('en-US')+' ft.');
  if(el>6561&&[2,3,5,6,8,9,11,12].includes(o.n))t.push('Ask the inverter maker about '+el.toLocaleString('en-US')+' ft.');
@@ -414,7 +415,7 @@ function todo(s,top){
  if(s.mon?.includes('away')&&o.n===7)t.push('Ask the installer about adding remote monitoring, and the propane supplier about a tank monitor.');
  if(o.n!==7)t.push('Set up the phone app and test it before the first outage.');
  if(o.n===12)t.push('Ask Temgo if two of its batteries can run indoors with an inverter, and if its chargers run on 120V.','Ask the electrician and inspector if they accept the cart’s outlet box and its breakers.','Ask maXpeedingrods if the generators can run at '+el.toLocaleString('en-US')+' ft.',...(s.hard?.includes('wh')?['Read the water heater’s label. The plan assumes 4,500W.']:[]),'Have the electrician put a 30A breaker on the cart’s outlet, and check that no circuits share a neutral.');
- if(o.n===4||o.n===13)t.push('Confirm the power station’s stock and ship date.');
+ if(o.n===4||o.n===13||o.n===14)t.push('Confirm the power station’s stock and ship date.');
  if(o.n===13)t.push('Ask the insurer and inspector if they accept a station with no published UL listing.','Tell the electrician the station’s 240V neutral floats on battery.','Find out if the well pump is 2-wire or 3-wire. A 2-wire pump is harder to start.','Mount the inlet where both the station’s cord and a generator cord can reach.',...(s.hard?.includes('wh')?['Read the water heater’s label. The plan assumes 4,500W on a 30A breaker.']:[]));
  if(o.n===8)t.push('Have the electrician choose the battery cable size and main breaker, and add 30A protection for the well cord.');
  if(o.kind==='cart')t.push('Have an electrician review the parts first, then check the finished cart.');
@@ -455,25 +456,32 @@ const PARTS={
  10:[['Power station and batteries','EcoFlow DELTA Pro Ultra, 18.4 kWh',8599],['Nine solar panels','About 440W each (estimate)',1800],['Nine ground stands','Adjustable, with anchors (estimate)',1125],['Generator','Westinghouse WGen7500DF',999.51],['Inlet and interlock','30A, installed (estimate)',450]],
  11:[['Battery','Yixiang 32 kWh, heated',3699],['Nine panels and stands','About 440W each (estimate)',2925],['Inverter','SunGoldPower SPH10048P',1422],['Generator','Westinghouse WGen7500DF',999.51]],
  12:[['Two batteries, two chargers','Temgo 48V 100Ah kits',1799.98],['Two generators','maXpeedingrods 4000W dual fuel',1540.8],['Inverter','SunGoldPower SPH6548P',1150],['Transfer switch','Reliance 306C, 6 circuits',310],['Cord, inlet and outlet box','50A',252.98],['Battery cables','WindyNation 2/0',157.46],['Two propane tanks','Flame King 20 lb',115.88],['Hand truck','Franklin 58297',59.99]],
+ 14:[['Power station','Pecron F5000LFP',2399],['Transfer switch kit','Reliance 310CRK, 10 circuits, 30A inlet, cord',579.21],['Generator','Westinghouse WGen7500DF',999.51]],
  13:[['Power station','Pecron F5000LFP',2399],['Extra battery','Pecron FP5000-48V',1299],['Transfer switch kit','Reliance 310CRK, 10 circuits, 30A inlet, cord',579.21],['Generator','Westinghouse WGen7500DF',999.51]]};
 // Optional extras. A price of null means the electrician quotes it. Nothing here is added unless you pick it,
 // except the hot water timer, which follows the client's own answer about the electric water heater.
 const medName=s=>s.med?.includes('oxy')?'Plug-in battery for the oxygen concentrator':'Plug-in battery for medical devices';
 const ADD={
  med:{on:[7],n:medName,m:'Anker SOLIX C1000 Gen 2',c:579.99,d:s=>'Keeps '+(s.med?.includes('oxy')?'the oxygen concentrator running through the start-up, and for about 2½ hours if the engine fails.':'medical devices running through the start-up, and for a few hours if the engine fails.')},
- spare:{on:[7,1,3,9,11,4,13,10,5,8],n:()=>'Spare portable generator',m:'Westinghouse WGen7500DF',c:999.51,d:()=>'Takes over if the main generator fails. It needs cords, or an inlet wired to the house.'},
+ spare:{on:[7,1,3,9,11,4,14,13,10,5,8],n:()=>'Spare portable generator',m:'Westinghouse WGen7500DF',c:999.51,d:()=>'Takes over if the main generator fails. It needs cords, or an inlet wired to the house.'},
  byp:{on:[9,11],n:()=>'Inverter bypass switch',m:'Electrician’s choice',c:null,d:()=>'Lets the grid or generator feed the backup panel if the inverter fails.'}};
 const TIMER=[7,9,11];
-const addOn=(id,n,s)=>ADD[id].on.includes(+n)&&!!A(s).v[n]?.a?.includes(id);
-const extras=(n,s)=>[...(TIMER.includes(n)&&s.hard?.includes('wh')?[['Hot water timer','Intermatic EH40',126.99]]:[]),...Object.keys(ADD).filter(k=>addOn(k,n,s)).map(k=>['Add-on: '+ADD[k].n(s).replace(/^./,m=>m.toLowerCase()),ADD[k].m,ADD[k].c])];
+// A part is required when a critical load can't run without it. It can't be switched off.
+const need=(id,n,s)=>id==='med'&&+n===7&&s.gap==='no'&&hasMed(s);
+const addOn=(id,n,s)=>ADD[id].on.includes(+n)&&(need(id,n,s)||!!A(s).v[n]?.a?.includes(id));
+// Critical loads: medical devices, a hardwired furnace or lights, the well pump, and hot water if marked a must.
+// A build that can't run one of them is never presented to the client.
+const CRIT=/well pump|start the generator for water|^Can’t power|Medical devices stop|water heater|heat water|Hot water needs/;
+const crit=r=>r.stop.filter(t=>CRIT.test(t));
+const extras=(n,s)=>[...(TIMER.includes(n)&&s.hard?.includes('wh')?[['Hot water timer','Intermatic EH40',126.99]]:[]),...Object.keys(ADD).filter(k=>addOn(k,n,s)).map(k=>[(need(k,n,s)?'Required: ':'Add-on: ')+ADD[k].n(s).replace(/^./,m=>m.toLowerCase()),ADD[k].m,ADD[k].c])];
 // A design is out when every one of its builds is unticked. It then appears nowhere in the presentation.
 const catOut=(c,s)=>O.filter(o=>o.cat===c).every(o=>A(s).v[o.n]?.i===0);
 const byId=t=>O.find(o=>o.id===t.toUpperCase());
-const ALLOW={1:[2000,4500],3:[1500,3500],4:[500,1600],5:[800,2100],7:[1300,4300],8:[700,2000],9:[2500,6000],10:[300,1500],11:[3000,7500],12:[800,2400],13:[900,2500]};
-const INST={1:'Inlet, fuses, shutoff, busbars, electrician',2:'Inlet, cord, fuses, busbars, electrician',3:'Inlet, cord, fuse, shutoff, altitude parts, electrician',4:'Cords, altitude parts, well switch wiring',5:'50A outlet box, fuse, cords, altitude parts, well switch wiring',6:'50A outlet box, fuse, cords, electrician’s check',7:'Base, wiring, gas line, permits',8:'Breaker, cords, altitude parts, well switch wiring',9:'Backup panel, switch, cables, permits, electrician',10:'Cords, solar cable, solar wiring',11:'Backup panel, switch, solar shutoff, permits, electrician',12:'Fuses, breaker, cords, switch wiring, electrician',13:'30A breaker, cords, altitude parts, switch wiring, electrician'};
+const ALLOW={1:[2000,4500],3:[1500,3500],4:[500,1600],5:[800,2100],7:[1300,4300],8:[700,2000],9:[2500,6000],10:[300,1500],11:[3000,7500],12:[800,2400],13:[900,2500],14:[900,2500]};
+const INST={1:'Inlet, fuses, shutoff, busbars, electrician',2:'Inlet, cord, fuses, busbars, electrician',3:'Inlet, cord, fuse, shutoff, altitude parts, electrician',4:'Cords, altitude parts, well switch wiring',5:'50A outlet box, fuse, cords, altitude parts, well switch wiring',6:'50A outlet box, fuse, cords, electrician’s check',7:'Base, wiring, gas line, permits',8:'Breaker, cords, altitude parts, well switch wiring',9:'Backup panel, switch, cables, permits, electrician',10:'Cords, solar cable, solar wiring',11:'Backup panel, switch, solar shutoff, permits, electrician',12:'Fuses, breaker, cords, switch wiring, electrician',13:'30A breaker, cords, altitude parts, switch wiring, electrician',14:'30A breaker, cords, altitude parts, switch wiring, electrician'};
 // Charged for building and testing any hand truck and setting it up with a 50A outlet.
 const BUILD=1000,CARTS=[5,8,12],fee=n=>CARTS.includes(n)?BUILD:0;
-const OXH={1:14,2:7,3:7,4:7,5:6.5,6:7,7:999,8:12,9:38,10:30,11:48,12:13,13:14.5};
+const OXH={1:14,2:7,3:7,4:7,5:6.5,6:7,7:999,8:12,9:38,10:30,11:48,12:13,13:14.5,14:7};
 const NWELL=[4,5,8];
 
 // ---------- Future solar: the portable panels, and what each option can take ----------
@@ -484,8 +492,8 @@ const PAN={
  450:{n:'ZOUPW 450W Standard',s:'450W',kw:.45,c:499.99,size:'10.2 ft long, 27 to 30 lb',best:'More power from each panel than the 350W, for less than the PRO.'},
  pro:{n:'ZOUPW 450W PRO',s:'450W PRO',kw:.45,c:569.99,size:'10.2 ft long, about 21 lb',best:'The lightest for its power. Its back side also makes power from light off snow or pale ground, which isn’t counted here.'}};
 // Smallest set that reaches each inverter's solar voltage without passing its limit in deep cold.
-const SETS={1:4,3:2,4:1,5:4,7:1,8:4,9:4,12:4,13:1};
-const REF={1:3,2:2,3:4,4:4.5,5:2,6:5.75,8:3,9:8,12:6.5,13:8.5},CPH={1:45,2:22,3:22,4:20,5:17,6:20,8:29,9:96,12:32,13:40};
+const SETS={1:4,3:2,4:1,5:4,7:1,8:4,9:4,12:4,13:1,14:1};
+const REF={1:3,2:2,3:4,4:4.5,5:2,6:5.75,8:3,9:8,12:6.5,13:8.5,14:4.5},CPH={1:45,2:22,3:22,4:20,5:17,6:20,8:29,9:96,12:32,13:40,14:20};
 const solOn=s=>{const v=A(s).sol?.i;return v===1||(v!==0&&s.sun!=='no'&&!A(s).site.includes('shade'))},solP=s=>PAN[A(s).sol?.p]||PAN[450];
 // Generator hours a day without panels, then in winter and summer with one set.
 function solar(n,s,p=solP(s)){
@@ -506,7 +514,7 @@ function hotRow(r,s){
  if(n===13)return['No. Someone turns it on and off','A 30A breaker, still to price',run+', or takes '+gen+'.',pump+' Too much load shuts off everything'+(ox?', oxygen included.':'.')];
  return null}
 
-const PORT=[1,2,3,4,5,6,8,9,10,11,12,13];
+const PORT=[1,2,3,4,5,6,8,9,10,11,12,13,14];
 const each=(ns,v)=>Object.fromEntries(ns.map(n=>[n,v]));
 const SITE=[
  ['Location',[
@@ -518,15 +526,15 @@ const SITE=[
   ['tankok','Supplier confirms the tank and line are big enough','The propane supplier confirmed that the tank and line can feed the generator and furnace.',{7:[-4,'The propane supplier confirmed the tank and line are big enough.']}],
   ['notank','No room for a larger tank, or a truck can’t reach it','A larger propane tank can’t be placed or refilled here.',{7:'A larger propane tank can’t be placed or refilled here.'}]]],
  ['Wiring',[
-  ['access','Easy access to the panel for new wiring','The electrical panel is easy to reach for new wiring.',each([1,2,3,7,9,10,11,12,13],[-1,'The electrical panel is easy to reach for new wiring.'])],
-  ['old','Main panel is full, old or unsafe','The main panel needs work before anything is connected to it.',each([1,2,3,7,9,10,11,12,13],[2,'The main panel needs work first, which adds cost.'])],
+  ['access','Easy access to the panel for new wiring','The electrical panel is easy to reach for new wiring.',each([1,2,3,7,9,10,11,12,13,14],[-1,'The electrical panel is easy to reach for new wiring.'])],
+  ['old','Main panel is full, old or unsafe','The main panel needs work before anything is connected to it.',each([1,2,3,7,9,10,11,12,13,14],[2,'The main panel needs work first, which adds cost.'])],
   ['nolock','No listed interlock fits the panel','No listed interlock fits the main panel.',{10:'No listed interlock fits the main panel.'}]]],
  ['Space and handling',[
-  ['noroom','No dry indoor space above freezing','There is no dry indoor space that stays above freezing.',{...each([1,2,3,9,11],'There’s no dry, above-freezing space for its battery.'),...each([4,5,6,8,12,13],[4,'It needs a dry spot above freezing to charge.'])}],
+  ['noroom','No dry indoor space above freezing','There is no dry indoor space that stays above freezing.',{...each([1,2,3,9,11],'There’s no dry, above-freezing space for its battery.'),...each([4,5,6,8,12,13,14],[4,'It needs a dry spot above freezing to charge.'])}],
   ['floor','Floor can’t hold a 591 lb battery','The floor can’t hold a 591 lb battery.',each([9,11],'The floor can’t hold its 591 lb battery.')],
-  ['stairs','Stairs or rough ground on the way in','There are stairs or rough ground between the door and where a cart would stand.',{...each([4,5,6,8,12],[3,'Stairs or rough ground make it hard to move.']),...each([10,13],[1,'Stairs or rough ground make it hard to set up.'])}]]],
+  ['stairs','Stairs or rough ground on the way in','There are stairs or rough ground between the door and where a cart would stand.',{...each([4,5,6,8,12],[3,'Stairs or rough ground make it hard to move.']),...each([10,13,14],[1,'Stairs or rough ground make it hard to set up.'])}]]],
  ['Approvals',[
-  ['ul','Insurer or inspector won’t accept a battery without a UL listing','The insurer or inspector won’t accept a battery without a UL listing.',each([9,11,12,13],'The insurer or inspector won’t accept its battery without a UL listing.')]]]];
+  ['ul','Insurer or inspector won’t accept a battery without a UL listing','The insurer or inspector won’t accept a battery without a UL listing.',each([9,11,12,13,14],'The insurer or inspector won’t accept its battery without a UL listing.')]]]];
 const SITES=SITE.flatMap(g=>g[1]);
 const VERD=[['','As ranked'],['up','Better fit'],['down','Weaker fit'],['no','No-go']];
 const NTYPE=[['','Suggested'],['ok','Already covered'],['no','Can’t be met'],['check','Needs checking'],['info','Background only'],['out','Leave out']];
@@ -560,7 +568,7 @@ const level=r=>r.no.length?'No-go':r.stop.length?'Misses a must-have':r.p>=11?'S
 // Strong fits go in by default, unless even the low estimate is more than twice the budget.
 const costly=(r,s)=>{const b=budOf(s);return!!b&&total(r,s).lo>b*2&&r.pick!=='up'};
 // One build per design by default: the strongest that fits. Ticking a build adds it.
-function included(s,rs){const v=A(s).v,got=new Set(),x=rs.filter(r=>{if(v[r.o.n]?.i===1){got.add(r.o.cat);return 1}if(v[r.o.n]?.i===0||!strong(r)||costly(r,s)||(got.has(r.o.cat)&&r.pick!=='up'))return 0;got.add(r.o.cat);return 1});return x.length?x:rs.filter(r=>!r.no.length&&v[r.o.n]?.i!==0).slice(0,2)}
+function included(s,rs){rs=rs.filter(r=>!crit(r).length);const v=A(s).v,got=new Set(),x=rs.filter(r=>{if(v[r.o.n]?.i===1){got.add(r.o.cat);return 1}if(v[r.o.n]?.i===0||!strong(r)||costly(r,s)||(got.has(r.o.cat)&&r.pick!=='up'))return 0;got.add(r.o.cat);return 1});return x.length?x:rs.filter(r=>!r.no.length&&v[r.o.n]?.i!==0).slice(0,2)}
 
 const r100=n=>Math.round(n/100)*100,span=(a,b)=>a===b?money(a):money(a)+' to '+money(b);
 const budOf=s=>(+A(s).bud>=500?+A(s).bud:0)||(+s.bud<20000?+s.bud:0)||0;
@@ -577,7 +585,7 @@ function budText(t){if(!t.b)return'';if(t.st==='in')return'Stays within the '+mo
 const ST={yes:'Yes',part:'Partly',no:'No',check:'Check'};
 function reqs(s0,r){
  const s={};for(const q of ALL)if(shown(q,s0))s[q.id]=s0[q.id];
- const o=r.o,n=o.n,a=A(s0),site=x=>a.site.includes(x),auto=n===7,whole=n===9||n===11,sta=n===10,tc=n===12,ws=n===13,hy=tc||ws,wall=n<4||auto||whole,cart=[5,6,8,12].includes(n),plug=[4,5,6,8].includes(n),oxy=s.med?.includes('oxy'),L=[];
+ const o=r.o,n=o.n,a=A(s0),site=x=>a.site.includes(x),auto=n===7,whole=n===9||n===11,sta=n===10,tc=n===12,ws=n===13||n===14,hy=tc||ws,wall=n<4||auto||whole,cart=[5,6,8,12].includes(n),plug=[4,5,6,8].includes(n),oxy=s.med?.includes('oxy'),L=[];
  const add=(id,ask,st,why,cut)=>L.push({id,ask,st,why,cut});
  const flipBy=s.gen==='no'?'no':s.gen==='some'?'part':'yes';
  if(hasMed(s)){const names=[oxy&&'oxygen concentrator',s.med.includes('cpap')&&'CPAP',s.med.includes('other')&&'other medical devices'].filter(Boolean),ask='Run the '+(names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0]);
@@ -588,7 +596,7 @@ function reqs(s0,r){
  const hd=s.hard||[];
  if(hd.includes('furn'))add('furn','Run the furnace or boiler',plug?'no':'yes',plug?'It’s hardwired, and this option only powers things that plug in.'+(n===5||n===8?' Its 50A outlet could feed the house, but only with an added inlet and transfer switch.':''):'',/hardwired|house circuits/);
  if(hd.includes('light')){const full=tc&&hd.includes('wh')&&hd.includes('furn')&&s.water==='must';add('light','Run ceiling lights',plug?'no':full?'part':'yes',plug?'Ceiling lights are hardwired. Plug-in lamps would have to do.':full?'Its six-circuit switch is full once the pump, water heater, fridge and furnace are on it. Lights fit if you skip hot water.':'',/ceiling lights/)}
- if(hd.includes('wh'))add('wh',a.hw==='must'?'Heat water once a day':'Optional hot water once a day',auto||whole?'yes':sta||hy?'part':'no',auto||whole?'':sta?'Only around noon on sunny days.':hy?(ws?'About 1 hour':'1 to 2 hours')+' a day, with the well pump and microwave off.':'This plan can’t run a 4,500W electric water heater.',/[Hh]eats? water|water heater|Hot water/);
+ if(hd.includes('wh'))add('wh',a.hw==='must'?'Heat water once a day':'Optional hot water once a day',auto||whole?'yes':n===14?'no':sta||hy?'part':'no',auto||whole?'':n===14?'One battery is too small for a 4,500W water heater.':sta?'Only around noon on sunny days.':hy?(ws?'About 1 hour':'1 to 2 hours')+' a day, with the well pump and microwave off.':'This plan can’t run a 4,500W electric water heater.',/[Hh]eats? water|water heater|Hot water/);
  if(hd.includes('big'))add('big','Run electric heat or a range',auto?'check':'no',auto?'It might run a range, but only after a load check. It isn’t sized for electric heat.':'It isn’t sized for electric heat or a range.');
  if(s.mw==='yes')add('mw','Use a microwave',n===2||n===6?'part':'yes',n===2?'Other kitchen devices must be off.':n===6?'Not while its small generator is running.':'',/microwave can’t|room for a microwave/);
  if(s.water==='must'){const byBat=s.wbat==='yes',ask=byBat?'Running water with no one starting a generator':'Running water from the well';
@@ -611,7 +619,7 @@ function reqs(s0,r){
  if(s.mon?.includes('away'))add('away','Let family check it from away',auto?'no':'yes',auto?'It needs added monitoring equipment.':'While the house has internet.',/from away|from anywhere/);
  if(s.mon?.includes('phone')&&auto)add('phone','Check it on a phone at home','yes','');
  if(s.mon?.includes('scr'))add('scr','One simple screen',n===4||sta||ws?'yes':'part',n===4||sta||ws?'':'Each main part has its own screen or app.');
- if(s.lift&&s.lift!=='yes'&&!wall){const lb=n===4?124:n===5?200:n===8?310:tc?260:ws?124:sta?116:170;if(s.lift==='no'||lb>200)add('lift','Be easy to move',s.lift==='no'?'no':'part',sta||ws?'Its pieces weigh up to '+lb+' lb each.':'It weighs about '+lb+' lb'+(s.lift==='no'?', so it would stay parked in one place.':', so moving it takes two people.'),/lb, so/)}
+ if(s.lift&&s.lift!=='yes'&&!wall){const lb=n===4?124:n===5?200:n===8?310:tc?260:ws?124:sta?116:170;if(s.lift==='no'||lb>200)add('lift','Be easy to move',s.lift==='no'?'no':'part',n===14?'It weighs about '+lb+' lb.':sta||ws?'Its pieces weigh up to '+lb+' lb each.':'It weighs about '+lb+' lb'+(s.lift==='no'?', so it would stay parked in one place.':', so moving it takes two people.'),/lb, so/)}
  if(s.diy==='no'||s.diy==='rather')add('diy','Be factory made',cart?s.diy==='no'?'no':'part':'yes',cart?'It’s custom built for you, then checked by an electrician.':'',/custom built/);
  if(s.when==='now')add('when','Be working right away',wall?'no':n===4||sta||ws?'part':'check',wall?'It has to wait for an electrician'+(auto?', gas work and permits.':'.'):sta?'It was sold out on December 27.':n===4||ws?'It ships in January at the earliest.'+(ws?' It also needs an electrician.':''):'Confirm that every part is in stock.');
  if(s.top==='run')add('top','Give the longest runtime, your top priority',auto||whole||sta?'yes':OXH[n]>=12?'part':'no',auto||whole||sta?'':'About '+String(OXH[n]).replace('.5','½')+' hours with oxygen and a fridge.');
@@ -676,7 +684,7 @@ function noteRows(s){
  return out}
 
 // Spots "B32 is a no-go" in the typed analysis and offers to apply it. Old version numbers still work.
-const IDRE=/\b(B32-S|B32|B10|B5|P18-WS|P10-W|P5|H10-W|H10|H5|G14)\b/gi;
+const IDRE=/\b(B32-S|B32|B10|B5|P18-WS|P10-W|P5-W|P5|H10-W|H10|H5|G14)\b/gi;
 function heard(text){
  const out=[];
  for(const p of String(text||'').split(/(?<=[.!?;])\s+|\n+/)){const m=[...[...p.matchAll(IDRE)].map(x=>byId(x[1])?.n),...[...p.matchAll(/(?:version|option|\bv|#)\s*(\d{1,2})\b/gi)].map(x=>+x[1])].filter(n=>O.some(o=>o.n===n));if(!m.length)continue;
@@ -729,7 +737,7 @@ function finish(D,label){
  D.forEach((d,i)=>{if(d.plain)return;let z=30;while(z>22&&lines(d.title,CW,z,1)>1)z--;d.els.unshift(T(X0,.5,CW,hgt(d.title,CW,z,1),d.title,z,{b:1,c:NAVY,h1:1}));d.els.push(T(X0,7.02,9,.2,label,10,{c:SOFT}),T(11.73,7.02,1,.2,String(i+1),10,{c:SOFT,a:'r'}))});}
 
 function buildDeck(s,pics){
- const all0=rank(s),rs=all0.filter(r=>!catOut(r.o.cat,s)),inc=included(s,rs),a=A(s),D=[],name=(s.label||'').trim(),b=budOf(s),RQ=new Map(rs.map(r=>[r.o.n,reqs(s,r)])),TT=new Map(rs.map(r=>[r.o.n,total(r,s)]));
+ const all0=rank(s),rs=all0.filter(r=>!catOut(r.o.cat,s)&&!crit(r).length),cats=Object.keys(CATS).filter(c=>rs.some(r=>r.o.cat===c)),inc=included(s,rs),a=A(s),D=[],name=(s.label||'').trim(),b=budOf(s),RQ=new Map(rs.map(r=>[r.o.n,reqs(s,r)])),TT=new Map(rs.map(r=>[r.o.n,total(r,s)]));
  const{slide,cols,table}=deckKit(D);
  const nm=r=>r.o.name,low=r=>nm(r).replace(/^(?!240|120|10kW)./,c=>c.toLowerCase());
  const gap=q=>q.ask+' ('+(q.st==='check'?'not confirmed':ST[q.st].toLowerCase())+'): '+q.why,refill=r=>r.o.n===7?'Propane deliveries':r.o.refill;
@@ -754,7 +762,7 @@ function buildDeck(s,pics){
   cols('What you asked for',[{head:'What you need',items:all.slice(0,half)},{items:all.slice(half)},{head:'What we know',items:facts}].filter(c=>c.items.length))}
 
  // 2b. The four designs
- if(inc.length)table(['','The design at a glance','Two ways to do it','Three ways to do it','Four ways to do it'][Object.keys(CATS).filter(c=>!catOut(c,s)).length],['Design','What it is','Best match for you','Likely total, installed','How it fits'],Object.entries(CATS).filter(([c])=>!catOut(c,s)).map(([c,[t,d]])=>{const r=inc.find(r=>r.o.cat===c)||rs.find(r=>r.o.cat===c),f=level(r),w=[...r.no,...r.stop][0]||(inc.includes(r)?r.pros.find(p=>!/budget/i.test(p)):costly(r,s)?'It costs more than twice the budget.':r.cons[0])||'';return[{t:c+': '+t,b:1},d,{t:r.o.id+' '+nm(r),b:1},totalText(TT.get(r.o.n)),{t:f+'. '+you(w),c:inc.includes(r)?GOOD:r.no.length||r.stop.length?BAD:INK}]}),[2.1,3.2,2.35,1.95,2.53],{bot:6.3,after:y=>[T(X0,y,CW,.5,'How to read the IDs: '+IDKEY,14,{c:SOFT})]});
+ if(inc.length)table(['','The design at a glance','Two ways to do it','Three ways to do it','Four ways to do it'][cats.length],['Design','What it is','Best match for you','Likely total, installed','How it fits'],Object.entries(CATS).filter(([c])=>cats.includes(c)).map(([c,[t,d]])=>{const r=inc.find(r=>r.o.cat===c)||rs.find(r=>r.o.cat===c),f=level(r),w=[...r.no,...r.stop][0]||(inc.includes(r)?r.pros.find(p=>!/budget/i.test(p)):costly(r,s)?'It costs more than twice the budget.':r.cons[0])||'';return[{t:c+': '+t,b:1},d,{t:r.o.id+' '+nm(r),b:1},totalText(TT.get(r.o.n)),{t:f+'. '+you(w),c:inc.includes(r)?GOOD:r.no.length||r.stop.length?BAD:INK}]}),[2.1,3.2,2.35,1.95,2.53],{bot:6.3,after:y=>[T(X0,y,CW,.5,'How to read the IDs: '+IDKEY,14,{c:SOFT})]});
 
  // 3. The short answer
  if(inc.length){
@@ -817,16 +825,18 @@ function buildDeck(s,pics){
 
  // 5b. Add-ons that suit the short list
  if(inc.length){
-  const ids=ns=>ns.map(idOf).join(', '),n0=inc.map(r=>r.o.n),fit=k=>ADD[k].on.filter(n=>n0.includes(n)),rows=[],P=solP(s),row=(a,b,c,d,e)=>rows.push([{t:a,b:1},b,c,d,e?{t:e,b:1,c:e==='Included'?GOOD:BLUE}:'Optional']);
+  const ids=ns=>ns.map(idOf).join(', '),n0=inc.map(r=>r.o.n),fit=k=>ADD[k].on.filter(n=>n0.includes(n)),rows=[],P=solP(s),row=(a,b,c,d,e)=>rows.push([{t:a,b:1},b,c,d,e?{t:e,b:1,c:e==='Included'?GOOD:e==='Required'?NAVY:BLUE}:'Optional']);
   const plugs=inc.filter(r=>[4,5,8].includes(r.o.n)).map(r=>r.o.n);
+  const wired=inc.filter(r=>[12,13,14].includes(r.o.n)),hs=(s.hard||[]).filter(x=>x==='furn'||x==='light');
+  if(wired.length&&hs.length)row('House connection','An inlet and a transfer switch. '+(hs.length>1?'The furnace and ceiling lights':hs[0]==='furn'?'The furnace':'Ceiling lights')+' can’t run without it.',wired.map(r=>r.o.id).join(', '),wired.map(r=>r.o.n===12?'H10-W: $310, plus $253 for the cord and inlet':0).filter(Boolean).concat(wired.some(r=>r.o.n!==12)?['About $579, plus wiring']:[]).join('. '),'Required');
   if(plugs.length)row('House connection','An inlet and a transfer switch feed the furnace, ceiling lights and rooms with no cords.',ids(plugs),plugs.includes(4)?'About '+money(579)+' for the 30A kit, plus wiring. P10-W includes it.':'Quote. H10-W includes it.',s.hard?.some(x=>x==='furn'||x==='light')?'Suggested':'');
-  const big=inc.map(r=>{const c=['B5','B10','B32'],h=['H5','H10'],l=c.includes(r.o.id)?c:h.includes(r.o.id)?h:[],i=l.indexOf(r.o.id),z=l[i+1]&&rs.find(q=>q.o.id===l[i+1]);return z&&!z.no.length?[r,z,total(z,s),TT.get(r.o.n)]:0}).filter(Boolean);
+  const big=inc.map(r=>{const c=['B5','B10','B32'],h=['H5','H10'],w=['P5-W','P10-W'],l=[c,h,w].find(x=>x.includes(r.o.id))||[],i=l.indexOf(r.o.id),z=l[i+1]&&rs.find(q=>q.o.id===l[i+1]);return z&&!z.no.length?[r,z,total(z,s),TT.get(r.o.n)]:0}).filter(Boolean);
   if(big.length)row('Bigger battery','Runs longer between refills, so the generator is needed less.',big.map(x=>x[0].o.id).join(', '),big.map(([r,z,a,b])=>'Step up to '+z.o.id+': about '+money(Math.round(a.sum+a.build-b.sum-b.build))+' more in parts').join('. '));
   const sol=inc.filter(r=>r.o.n!==7&&SETS[r.o.n]);
   if(sol.length)row('Portable solar panels','Cut generator time and keep charging if the generator fails.',sol.map(r=>r.o.id).join(', '),[...new Set(sol.map(r=>SETS[r.o.n]))].sort().map(k=>k+' '+(k>1?'panels':'panel')+': about '+money(Math.round(k*P.c))).join('\n'));
   const hw=TIMER.filter(n=>n0.includes(n));if(hw.length)row('Hot water timer','Runs the electric water heater once a day by itself.',ids(hw),'$127',s.hard?.includes('wh')?'Included':'');
-  for(const k in ADD){const f=k==='spare'?fit(k).filter(n=>n===7||addOn(k,n,s)):fit(k);if(!f.length||(k==='med'&&!hasMed(s)))continue;const on=f.filter(n=>addOn(k,n,s));row(ADD[k].n(s),ADD[k].d(s),ids(f),ADD[k].c?'About '+money(Math.round(ADD[k].c)):'Electrician’s quote',on.length===f.length?'Included':on.length?'In '+ids(on):k==='med'&&s.gap!=='no'?'':'Suggested')}
-  if(rows.length)table('Add-ons you can choose',['Add-on','What it does','Works with','Price','In your totals?'],rows,[2.45,4.2,1.5,2.48,1.5],{bot:6.45,after:y=>[T(X0,y,CW,.5,'Only add-ons marked “Included” are in the totals. Everything else can be added now or later.',14,{c:SOFT})]})}
+  for(const k in ADD){const f=k==='spare'?fit(k).filter(n=>n===7||addOn(k,n,s)):fit(k);if(!f.length||(k==='med'&&!hasMed(s)))continue;const on=f.filter(n=>addOn(k,n,s));row(ADD[k].n(s),ADD[k].d(s),ids(f),ADD[k].c?'About '+money(Math.round(ADD[k].c)):'Electrician’s quote',f.every(n=>need(k,n,s))?'Required':on.length===f.length?'Included':on.length?'In '+ids(on):k==='med'&&s.gap!=='no'?'':'Suggested')}
+  if(rows.length)table(rows.some(r=>r[4].t==='Required')?'What’s required, and what you can add':'Add-ons you can choose',['Part','What it does','Works with','Price','In your totals?'],rows,[2.45,4.2,1.5,2.48,1.5],{bot:6.45,after:y=>[T(X0,y,CW,.5,'Only items marked “Required” or “Included” are in the totals. Everything else can be added now or later.',14,{c:SOFT})]})}
 
  // 6. Single points of failure
  if(inc.length)riskSlides({table,cols},inc,s,nm,low);
@@ -924,6 +934,7 @@ const RISK={
  11:['The inverter (electronic). Grid and sun power pass through it too.','The whole backup panel, even after the grid returns.','Nothing on that panel, until an electrician bypasses the inverter.','b','Ask for a bypass switch, so the grid or generator can feed the backup panel directly.'],
  12:['The cart’s inverter (electronic)','Every house circuit on the switch, and oxygen.','Either generator can run oxygen and the fridge by cord. It also has two batteries and two chargers.','m','Keep two outdoor cords to run oxygen and the fridge straight from a generator.'],
  13:['The power station (electronic)','Every house circuit on the switch, and oxygen.','The generator can feed the same switch, once someone moves a cord.','m','Buy a 30A cord long enough to reach the inlet from the generator.']};
+RISK[14]=RISK[13];
 // Add-ons change what is left when the weakest part fails.
 function risk(n,s){const x=[...RISK[n]],sp=addOn('spare',n,s);
  if(n===7){if(sp){x[2]='The spare generator, once someone connects it.';x[3]='m';x[4]='The spare generator is included. Keep fuel and cords with it, and check the main engine’s oil every day it runs.'}else if(addOn('med',7,s))x[2]='Only the plug-in battery, for about 2½ hours of oxygen.'}
@@ -995,13 +1006,14 @@ const BID={
   eq:[['Power station','Pecron F5000LFP and one FP5000-48V battery','7,200W at 240V, 3,600W per leg. One L14-30 outlet, 30A.'],['Transfer switch kit','Reliance 310CRK','30A, 10 circuits, with inlet box and 10 ft cord. Only positions A and B take a 30A breaker.'],WG],
   notes:['The station’s 240V neutral floats on battery, and follows the source while charging.',NB,'Check that no 120V circuits on the switch share a neutral.','Pecron publishes no UL listing. Confirm the inspector will accept the station before pricing the rest.'],
   alt:['A longer 30A cord and any changes needed to feed the same inlet from the generator.']}};
+{const b=BID[13];BID[14]={...b,d:{...b.d,n:{...b.d.n,hub:[1,1,'Power station','Pecron, 5.1 kWh, 7,200W',1]}},eq:[['Power station','Pecron F5000LFP','7,200W at 240V, 3,600W per leg. One L14-30 outlet, 30A.'],...b.eq.slice(1)]}}
 BID[10].d.n.grid=[0,3,'Utility grid','Normal power'];
 const KIND={u:['1C5C9E','Grid'],g:['C46A12','Generator'],b:['A52720','Battery, 48V DC'],h:['1D6B43','Backup power'],f:['8A6A00','Propane or solar']};
 function bidCircuits(s,n){
  const plug=[4,5,6,8].includes(n),hd=s.hard||[],L=[],add=(...a)=>L.push(a);
  const pump=s.water==='must'&&n!==2&&n!==6;
  if(!plug){
-  if(hasMed(s)||!s.med?.length)add('Medical equipment outlet','120V, 15 or 20A','About 350W, assumed',[10,12,13].includes(n)?'Stays plugged into the unit. Add this circuit so it can be cord-free later.':'Highest priority. Agree on how it switches over.');
+  if(hasMed(s)||!s.med?.length)add('Medical equipment outlet','120V, 15 or 20A','About 350W, assumed',[10,12,13,14].includes(n)?'Stays plugged into the unit. Add this circuit so it can be cord-free later.':'Highest priority. Agree on how it switches over.');
   add('Refrigerator','120V, 15 or 20A','About 150W average','');
   if(hd.includes('furn'))add('Furnace or boiler','120V, 15 or 20A','About 800W, assumed','Hardwired. Read the label.');
   if(hd.includes('light'))add('Ceiling lights','120V, 15A','Depends on the bulbs',n===12?'May not fit in six circuits.':'One or two circuits. Ask which rooms.');
@@ -1070,18 +1082,18 @@ function drawA(rs,ready){
  for(const b of document.querySelectorAll('[data-site]'))b.setAttribute('aria-pressed',a.site.includes(b.dataset.site));
  for(const b of document.querySelectorAll('[data-verd]'))b.setAttribute('aria-pressed',(a.v[b.dataset.verd]?.k||'')===b.dataset.k);
  for(const b of document.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',!catOut(b.dataset.cat,S));
- for(const b of document.querySelectorAll('[data-add]')){const k=b.dataset.add,c=ADD[k].c;b.textContent=ADD[k].n(S)+(c?', '+money(Math.round(c)):', quote');b.setAttribute('aria-pressed',addOn(k,b.dataset.n,S))}
+ for(const b of document.querySelectorAll('[data-add]')){const k=b.dataset.add,c=ADD[k].c;b.textContent=ADD[k].n(S)+(c?', '+money(Math.round(c)):', quote');const q=need(k,b.dataset.n,S);if(q)b.textContent+=', required';b.disabled=q;b.setAttribute('aria-pressed',addOn(k,b.dataset.n,S))}
  for(const b of document.querySelectorAll('[data-nt]'))b.setAttribute('aria-pressed',(a.nt[b.dataset.nt]?.k||'')===b.dataset.k);
- for(const c of document.querySelectorAll('[data-inc]'))c.checked=on(+c.dataset.inc);
+ for(const c of document.querySelectorAll('[data-inc]')){const r=rs.find(r=>r.o.n===+c.dataset.inc);c.checked=on(+c.dataset.inc);c.disabled=crit(r).length>0}
  for(const r of rs){const n=r.o.n,t=total(r,S);$('vt-'+n).textContent=ready?level(r)+(on(n)?', in the presentation':''):'';$('vt-'+n).className=r.no.length?'bad':'';
-  const why=[...r.no,...r.stop].join(' ');$('vr-'+n).textContent=totalText(t)+(t.q?'. ':' installed. ')+budText(t)+(why?' '+why:'')}
+  const why=[...r.no,...r.stop,...(crit(r).length?['It can’t run a critical load, so it’s never presented.']:[])].join(' ');$('vr-'+n).textContent=totalText(t)+(t.q?'. ':' installed. ')+budText(t)+(why?' '+why:'')}
  for(const n of rows){const d=$('ns-'+n.id);if(d)d.innerHTML=n.out?'<p class="why">Left out of the presentation.</p>':n.hits.map(h=>`<p class="why">${{ok:'Already covered',no:'Can’t be met',check:'Needs checking',info:'Background'}[h[0]]}: ${esc(h[1])}</p>`).join('')+(n.open?'<p class="need">I couldn’t match this note to anything. Pick how to handle it.</p>':'')}
  $('hwbox').hidden=!S.hard?.includes('wh');for(const b of document.querySelectorAll('[data-hw]'))b.setAttribute('aria-pressed',(a.hw==='must')===(b.dataset.hw==='must'));
  $('an-sol').checked=solOn(S);$('an-pan').disabled=!solOn(S);
  const h=heard(a.say+'\n'+a.priv).filter(x=>(a.v[x.n]?.k||'')!==x.k);
  $('heard').innerHTML=h.map(x=>`<button type="button" data-hear="${x.n}" data-k="${x.k}" data-w="${esc(x.w)}">Mark ${O.find(o=>o.n===x.n).id} ${{no:'a no-go',up:'a better fit',down:'a weaker fit'}[x.k]}</button>`).join('');$('heardT').hidden=!h.length;
  const left=rows.filter(n=>n.open&&!n.out).length;
- $('incT').textContent=ready&&!inc.length?'Every option is a no-go, so there’s nothing to present yet. Change a verdict or a site finding first.':!ready?'Answer the key questions first. Then you can make the presentation.':'It will cover '+inc.map(r=>r.o.id+' '+r.o.name).join('; ')+'.'+((m=>m.length?' Left out for costing more than twice the budget: '+m.map(r=>r.o.id+' '+r.o.name).join('; ')+'. You can add '+(m.length>1?'them':'it')+' back under your verdicts.':'')(rs.filter(r=>strong(r)&&costly(r,S)&&!on(r.o.n)&&!catOut(r.o.cat,S))))+(left?' '+(left===1?'One note still needs':left+' notes still need')+' your answer.':'');
+ $('incT').textContent=ready&&!inc.length?'Nothing can be presented yet. Every build is a no-go or can’t run a critical load. Change a verdict, a site finding or an answer first.':!ready?'Answer the key questions first. Then you can make the presentation.':'It will cover '+inc.map(r=>r.o.id+' '+r.o.name).join('; ')+'.'+((m=>m.length?' Left out for costing more than twice the budget: '+m.map(r=>r.o.id+' '+r.o.name).join('; ')+'. You can add '+(m.length>1?'them':'it')+' back under your verdicts.':'')(rs.filter(r=>strong(r)&&costly(r,S)&&!on(r.o.n)&&!catOut(r.o.cat,S))))+(left?' '+(left===1?'One note still needs':left+' notes still need')+' your answer.':'');
  $('make').disabled=!ready||!inc.length;$('makeb').disabled=!ready;if(!bidSet&&inc.length)$('an-bid').value=inc[0].o.n;stale()}
 let deck=null,file=null,cur=0,bidSet=0;
 function stale(){if(deck&&deck.key!==JSON.stringify(S))$('stale').hidden=false}
@@ -1163,7 +1175,7 @@ function draw(){
  $('flips').innerHTML=ready?lis(F.length?F.map(([q,t,x])=>`“${q}” If the answer were “${t}”, ${x.id} (${x.name}) would lead.`):['No single answer would change it.']):lis(['Shown once the key questions are answered.']);
  $('watch').hidden=!ready;$('mon').innerHTML=monRows(o.n).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
  $('todo').innerHTML=ready?lis(todo(S,top)):lis(['Shown once the key questions are answered.']);
- $('list').innerHTML=rs.map(r=>`<article><div><h3>${r.o.id} ${r.o.name}</h3><p class="m">${ready?level(r)+'. ':''}About ${money(r.c)} in parts${fee(r.o.n)?' and build fee':''}</p><p><a href="https://claude.ai/artifact/${r.o.url}">Open the slides</a></p></div><div><p>${r.o.d}</p><ul>${[...r.no,...r.stop].map(t=>`<li class="no">${esc(t)}</li>`).join('')+r.pros.slice(0,3).map(t=>`<li class="yes">${esc(t)}</li>`).join('')+r.cons.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
+ $('list').innerHTML=rs.map(r=>`<article><div><h3>${r.o.id} ${r.o.name}</h3><p class="m">${ready?level(r)+'. ':''}About ${money(r.c)} in parts${fee(r.o.n)?' and build fee':''}</p><p><a href="https://claude.ai/artifact/${r.o.url}">${r.o.n===14?'Open the P10-W slides (same setup, one more battery)':'Open the slides'}</a></p></div><div><p>${r.o.d}</p><ul>${[...r.no,...r.stop].map(t=>`<li class="no">${esc(t)}</li>`).join('')+r.pros.slice(0,3).map(t=>`<li class="yes">${esc(t)}</li>`).join('')+r.cons.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
  const w=o.well&&(S.water==='must'||!S.water);
  sceneFor($('scene'),o,w);
  $('sName').textContent=ready?o.id:'';$('sSub').textContent=ready?o.name:'';
@@ -1187,7 +1199,7 @@ let sure=0;$('reset').addEventListener('click',e=>{if(!sure){sure=1;e.target.tex
  sure=0;e.target.textContent='Start a new interview';if(sent){location.href=location.pathname;return}S=EMPTY();fill();save();draw();scrollTo(0,0)});
 let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(sent){if(rawA)sent.an=cleanA(rawA);S=sent}if(x&&typeof x==='object')S={...EMPTY(),...x};if(S.an)S.an=cleanA(S.an);if(S.bud==='99999')S.bud='';
-if(sent)$('src').textContent='These answers came from the client’s form. Change any of them and the eleven builds re-rank.';
+if(sent)$('src').textContent='These answers came from the client’s form. Change any of them and the twelve builds re-rank.';
 if(bad)$('src').textContent='This link is incomplete, so the answers couldn’t be read. Ask the client to send it again.';
 build();initA();fill();draw();
 }
