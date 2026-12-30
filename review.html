@@ -39,7 +39,7 @@ header input::placeholder{color:#a9bfd2;font-weight:400;opacity:1}
 <header><div class="wrap">
 <div>
 <h1>Backup power interview</h1>
-<p id="src">Tap the answers as you talk. The eleven options re-rank as you go. Tap an answer again to clear it.</p>
+<p id="src">Tap the answers as you talk. The twelve options re-rank as you go. Tap an answer again to clear it.</p>
 <label for="label">Name this interview (optional)
 <input id="label" type="text" maxlength="60" autocomplete="off" placeholder="House or job name"></label>
 </div>
@@ -57,6 +57,7 @@ header input::placeholder{color:#a9bfd2;font-weight:400;opacity:1}
 <g id="mWell"><rect x="386" y="150" width="30" height="46" rx="3" fill="#aeb9c4" stroke="#3b4855" stroke-width="3"/><path d="M401 182v-16" stroke="#c2362f" stroke-width="6"/></g>
 <g id="mAuto"><rect x="424" y="180" width="96" height="50" rx="4" fill="#dde4eb" stroke="#3b4855" stroke-width="3"/><path d="M420 182l8-10h88l8 10z" fill="#aeb9c4" stroke="#3b4855" stroke-width="2"/><path d="M434 194h32m-32 9h32m-32 9h32m-32 9h32" stroke="#5c6975" stroke-width="3"/><rect x="478" y="192" width="30" height="18" rx="2" fill="#14304a"/><path d="M350 200h74" stroke="#c46a12" stroke-width="5"/><rect x="164" y="150" width="44" height="82" rx="10" fill="#fff" stroke="#3b4855" stroke-width="3"/><rect x="178" y="178" width="16" height="22" fill="#aeb9c4"/><rect x="216" y="176" width="34" height="56" rx="3" fill="#aeb9c4" stroke="#3b4855" stroke-width="3"/><path d="M233 194q12 13 7 23q-3 6-7 6q-8 0-8-10q1-9 8-19z" fill="#e08a2c"/></g>
 <g id="mSun"><path d="M402 232Q470 158 600 150V232z" fill="#9dc183"/><circle cx="440" cy="96" r="20" fill="#f2c230"/><path d="M476 142h30l-6 22h-30z" fill="#1c3f70" stroke="#aeb9c4" stroke-width="2"/><path d="M490 164v8" stroke="#5c6975" stroke-width="3"/><path d="M518 134h30l-6 22h-30z" fill="#1c3f70" stroke="#aeb9c4" stroke-width="2"/><path d="M532 156v8" stroke="#5c6975" stroke-width="3"/><path d="M560 128h30l-6 22h-30z" fill="#1c3f70" stroke="#aeb9c4" stroke-width="2"/><path d="M574 150v8" stroke="#5c6975" stroke-width="3"/></g>
+<g id="mPair" transform="translate(-60 -24)"><rect x="520" y="190" width="72" height="42" rx="7" fill="#3a444f" stroke="#17222e" stroke-width="3"/><rect x="528" y="198" width="28" height="24" fill="#15304a"/><path d="M564 202h20m-20 8h20m-20 8h20" stroke="#8c99a6" stroke-width="3"/></g>
 <g id="mGen"><rect x="438" y="190" width="72" height="42" rx="7" fill="#e08a2c" stroke="#17222e" stroke-width="3"/><rect x="446" y="198" width="28" height="24" fill="#3a444f"/><path d="M482 202h20m-20 8h20m-20 8h20" stroke="#8f5212" stroke-width="3"/></g>
 <rect x="534" y="222" width="26" height="74" fill="#8dc0e3" stroke="#3b4855" stroke-width="3"/><rect x="541" y="256" width="12" height="32" rx="4" fill="#4b5763"/>
 <text id="sName" x="585" y="32" text-anchor="end"></text><text id="sSub" x="585" y="54" text-anchor="end" style="font-weight:500;font-size:15px"></text>
@@ -143,8 +144,8 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 <div class="acts"><button type="button" class="p" id="copy">Copy summary</button><button type="button" id="reset">Start a new interview</button><span id="said" role="status"></span></div>
 <label for="out" id="outl" hidden>Select and copy this text<textarea id="out" readonly></textarea></label>
 </div></div>
-<div id="six" class="wrap"><h2>All eleven options against these answers</h2><p>To compare them hour by hour, <a href="https://claude.ai/artifact/QxaR5eGcHmarE5LMzJpHko">open the outage simulator</a>.</p><div id="list" style="margin-top:16px"></div>
-<p class="fine">Costs are parts priced as of December 26 and 27, 2026, before tax, shipping, labor and the parts still to price. Version 8’s cart prices are from November 15. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries, or 32 kWh in versions 9 and 11. Versions 10 and 11 use the outage simulator’s winter figures, and their panel prices are estimates. Recharge points assume a 20% reserve, or the power station’s own limit in version 4. Version 7 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
+<div id="six" class="wrap"><h2>All twelve options against these answers</h2><p>To compare versions 1 to 11 hour by hour, <a href="https://claude.ai/artifact/QxaR5eGcHmarE5LMzJpHko">open the outage simulator</a>.</p><div id="list" style="margin-top:16px"></div>
+<p class="fine">Costs are parts priced as of December 26 to 29, 2026, before tax, shipping, labor and the parts still to price. Version 8’s cart prices are from November 15. Runtimes come from the owner’s estimates for one or two 5.12 kWh batteries, or 32 kWh in versions 9 and 11. Versions 10 and 11 use the outage simulator’s winter figures, and their panel prices are estimates. Recharge points assume a 20% reserve, or the power station’s own limit in version 4. Version 7 runs on propane instead. This guide ranks options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier. This page doesn’t send answers anywhere. The slides open only for people they’re shared with.</p></div>
 <div id="bar"><span id="barT"></span><a href="#result">See result</a></div>
 
 <script>
@@ -162,11 +163,12 @@ const O=[
  {n:8,name:'10kW hand truck',kind:'cart',two:1,well:1,cost:5121,ox:'About 12 hours',cp:'About 29 hours',refill:'About 3 hours',sw:'Automatic',pump:'Battery or generator',url:'41AsAacd8NcS1vCyW8R4Ky',d:'A larger home-assembled cart with two batteries. It runs the devices overnight, and the well pump from its battery.'},
  {n:9,name:'Whole-home battery',kind:'whole',two:1,well:1,cost:6248,ox:'About 38 hours',cp:'More than 3 days',refill:'About 8 hours',sw:'Automatic',pump:'Battery, by itself',url:'EyfwVdYqUfyg7v5ojNqq8z',d:'A 32 kWh battery and 10kW inverter wired to a backup panel. It runs the furnace, well pump, lights and hot water once a day.'},
  {n:10,name:'Sun-first power station',kind:'station',sun:1,well:1,cost:12974,ox:'30 hours or more',cp:'About 3 days or more',refill:'About 6½ hours',sw:'Oxygen instant, the rest by hand',pump:'Battery, after one switch',url:'XyFR163YHodzichJkuHSwY',d:'A factory-made 18.4 kWh station on wheels that nine ground panels refill. It feeds the house’s own panel through one inlet, so the furnace, lights and well pump work.'},
- {n:11,name:'Whole-home battery plus sun',kind:'whole',sun:1,two:1,well:1,cost:9173,ox:'48 hours or more',cp:'More than 3 days',refill:'About 8 hours',sw:'Automatic',pump:'Battery, by itself',url:'GscyMiLnBqnaw9Fw4RFq9p',d:'Version 9 with nine solar panels on ground stands. The sun refills the battery on most days, and the generator is a winter backup.'}];
+ {n:11,name:'Whole-home battery plus sun',kind:'whole',sun:1,two:1,well:1,cost:9173,ox:'48 hours or more',cp:'More than 3 days',refill:'About 8 hours',sw:'Automatic',pump:'Battery, by itself',url:'GscyMiLnBqnaw9Fw4RFq9p',d:'Version 9 with nine solar panels on ground stands. The sun refills the battery on most days, and the generator is a winter backup.'},
+ {n:12,name:'Hand truck with two generators',kind:'cart',well:1,cost:4439,ox:'About 6½ hours',cp:'About 16 hours',refill:'About 2½ hours with both',sw:'Oxygen instant, the rest by hand',pump:'Battery, after one switch',url:'AEtGJM78mc1W9s5rz4av9i',d:'A home-assembled battery cart that feeds a six-circuit switch. Two small generators recharge it, so one can fail.'}];
 const Q=[
  ['medical','Medical and essentials',[
   {id:'med',m:1,q:'Which medical devices run at home?',o:[['oxy','Oxygen concentrator'],['cpap','CPAP or BiPAP'],['other','Other medical device'],['none','None']]},
-  {id:'gap',core:1,q:'Can those devices stop for a few minutes while someone flips a switch?',w:'Versions 1 and 2 switch over by hand. Version 10 keeps oxygen on, but the rest of the house waits for a switch.',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:s=>hasMed(s)},
+  {id:'gap',core:1,q:'Can those devices stop for a few minutes while someone flips a switch?',w:'Versions 1 and 2 switch over by hand. Versions 10 and 12 keep oxygen on, but the rest of the house waits for a switch.',o:[['no','No, they must keep running'],['yes','Yes, a short gap is fine']],if:s=>hasMed(s)},
   {id:'cyl',q:'Is there backup oxygen in the house?',o:[['yes','Yes, enough for a night'],['some','Some, less than a night'],['no','No']],if:s=>s.med?.includes('oxy')},
   {id:'hard',m:1,core:1,q:'What has to run that doesn’t have a plug?',w:'Portable options can only power things that plug in.',o:[['furn','Furnace or boiler'],['light','Ceiling lights'],['wh','Electric water heater, once a day'],['big','Electric heat or range'],['none','Nothing']]},
   {id:'mw',q:'Do they want to use a microwave in an outage?',w:'A 1,000W microwave draws about 1,500W while it runs.',o:[['yes','Yes'],['no','No']]}]],
@@ -209,7 +211,8 @@ const M={
  8:['The SunGoldPower app shows watts in use, and its Wi-Fi module is included. The battery app shows each battery’s charge.','Start the generator at 50%, with about 4½ hours of oxygen and fridge left. Before bed, refill if it’s under 75%.','OK under 2,500W, once the well pump has stopped and the generator isn’t recharging.'],
  9:['The SunGoldPower app shows watts in use, and its Wi-Fi module is included. The battery’s own screen and nearby app show charge.','Start the generator at 50%, with about 14 hours of oxygen and fridge left. Before bed, 40% is enough.','OK under 3,000W, when the water heater and generator recharging are both off.'],
  10:['One screen shows power in and out, charge and time left. The EcoFlow app shows it on a phone.','Start the generator at 50%, with about 9 hours of oxygen and fridge left. On a sunny morning, wait until 2 pm for the panels first. Before bed, 55% is enough.','OK when the screen shows under 2,000W of output and the water heater is off.'],
- 11:['The SunGoldPower app shows watts in use and from the panels, and its Wi-Fi module is included. The battery’s own screen and nearby app show charge.','Start the generator at 50%, with about 14 hours of oxygen and fridge left. On a sunny morning, wait until 2 pm for the panels first. Before bed, 40% is enough.','OK under 3,000W, when the water heater and generator recharging are both off.']};
+ 11:['The SunGoldPower app shows watts in use and from the panels, and its Wi-Fi module is included. The battery’s own screen and nearby app show charge.','Start the generator at 50%, with about 14 hours of oxygen and fridge left. On a sunny morning, wait until 2 pm for the panels first. Before bed, 40% is enough.','OK under 3,000W, when the water heater and generator recharging are both off.'],
+ 12:['The inverter’s Wi-Fi app shows watts in use. The battery’s Bluetooth app shows charge, and each generator’s app shows its load, but only nearby.','Start both generators at 50%, with about 2½ hours of oxygen and fridge left. Both together refill it in about 2 hours. Before bed, fill it.','OK when the inverter shows under 1,500W and the well pump is off.']};
 const monRows=n=>[['What it shows',M[n][0]],[n===7?'When to refuel':'When to recharge',M[n][1]],['Microwave',M[n][2]]];
 const ALL=Q.flatMap(s=>s[2]),EMPTY=()=>({elev:'',hp:'',notes:{}});
 let S=EMPTY(),KEY=BASE,sent=null,bad=0;
@@ -232,29 +235,32 @@ function judge(s0){
  const s={};for(const q of ALL)if(shown(q,s0))s[q.id]=s0[q.id];
  const el=parseInt(s.elev)||0,hard=(s.hard||[]).filter(x=>x==='furn'||x==='light'),wh=s.hard?.includes('wh'),oxy=s.med?.includes('oxy'),med=hasMed(s);
  return O.map(o=>{
-  let p=10;const pros=[],cons=[],stop=[],n=o.n,auto=n===7,whole=n===9||n===11,sta=n===10,sun=!!o.sun,wall=n<4||auto||whole,cart=n===5||n===6||n===8,bat=n===5||n===8||whole||sta;
+  let p=10;const pros=[],cons=[],stop=[],n=o.n,auto=n===7,whole=n===9||n===11,sta=n===10,sun=!!o.sun,hy=n===12,wall=n<4||auto||whole,cart=n===5||n===6||n===8||hy,bat=n===5||n===8||hy||whole||sta;
   const up=(k,t)=>{p+=k;if(t)pros.push(t)},dn=(k,t)=>{p-=k;if(t)cons.push(t)};
   if(s.water==='must'){if(!o.well)stop.push('No backup power for the well pump.');else{
     if(auto)up(3,'Runs the well pump with no one starting anything.');
-    else if(bat)up((s.wbat==='yes'?5:s.wbat==='nice'?2:0)+(n===8?.5:whole?1:0),sta?'Runs the well pump from its battery, once someone switches the house over.':whole?'Runs the well pump from its battery, with nothing to plug in.':n===8?'Its two batteries should start the well pump, once a test confirms it.':'Designed to pump water from its battery, once a test proves it can start the pump.');
+    else if(bat)up((s.wbat==='yes'?5:s.wbat==='nice'?2:0)+(n===8||hy?.5:whole?1:0),sta||hy?'Runs the well pump from its battery, once someone switches the house over.':whole?'Runs the well pump from its battery, with nothing to plug in.':n===8?'Its two batteries should start the well pump, once a test confirms it.':'Designed to pump water from its battery, once a test proves it can start the pump.');
     else{if(s.wbat==='yes')stop.push('Someone has to start the generator for water.');else dn(s.wbat==='nice'?1:0,'Water needs the generator running.')}
     if(s.gen==='no'&&!bat&&!auto)dn(4,'No one can start the generator, so there may be no water.');
     if(s.hp==='more'&&n===5)dn(4,'It was sized for a 1/2 hp pump. A larger one may not start from the battery.')}}
   else if(s.water){if(!o.well)up(2,'Doesn’t pay for well equipment they don’t need.');else if(n===4)pros.push('Can leave out the well switch, so no electrician is needed.');else if(!auto&&!whole&&!sta)dn(bat?3:2,'Pays for well equipment they don’t need.')}
   if(wh){if(auto)up(3,'Heats water once a day on a timer.');else if(whole)up(sun?2.5:2,sun?'Heats water around midday, mostly from the panels.':'Heats water once a day on a timer, using about a third of the battery.');else if(sta)dn(1,'Heats water only around noon on sunny days.');else stop.push('Can’t run the electric water heater.')}
-  if(hard.length){if(wall||sta)up(2,'Can power house circuits, not only plug-in devices.');else stop.push('Can’t power '+(hard.length>1?'a hardwired furnace or ceiling lights.':hard[0]==='furn'?'a hardwired furnace or boiler.':'ceiling lights.'))}
-  if(s.gap==='no'&&med){if(auto)up(1,'A small battery unit carries medical devices while the generator starts.');else if(n<3)stop.push('Medical devices stop until someone flips a switch.');else if(sta){up(1,'Oxygen plugged into it keeps running when the grid drops.');dn(.5,'The rest of the house waits until someone switches it over.')}else up(1,'Devices keep running when the grid drops.')}
+  if(hard.length){if(wall||sta||hy)up(2,'Can power house circuits, not only plug-in devices.');else stop.push('Can’t power '+(hard.length>1?'a hardwired furnace or ceiling lights.':hard[0]==='furn'?'a hardwired furnace or boiler.':'ceiling lights.'))}
+  if(s.gap==='no'&&med){if(auto)up(1,'A small battery unit carries medical devices while the generator starts.');else if(n<3)stop.push('Medical devices stop until someone flips a switch.');else if(sta||hy){up(1,'Oxygen plugged into it keeps running when the grid drops.');dn(.5,'The rest of the house waits until someone switches it over.')}else up(1,'Devices keep running when the grid drops.')}
   else if(n<3)dn(1,'Someone has to flip a switch when the power goes out.');
-  if(s.perm==='no'){if(sta)stop.push('Needs an inlet and interlock on the main panel.');else if(wall)stop.push('Needs permanent wiring.');else if(s.water==='must'&&o.well)dn(2,'The well switch is still permanent, so get the owner’s permission.');else up(2,'Needs no permanent wiring.')}
-  if(s.perm==='less'){if(wall)dn(4,'Needs the most electrician work and permanent equipment.');else if(sta)up(1.5,'One inlet and an interlock are the only wiring.');else up(2,s.water==='must'&&o.well?'Only the well switch is permanent.':'Needs no permanent wiring.')}
+  if(s.perm==='no'){if(sta)stop.push('Needs an inlet and interlock on the main panel.');else if(wall)stop.push('Needs permanent wiring.');else if(hy)dn(3,'The transfer switch is permanent, so get the owner’s permission.');else if(s.water==='must'&&o.well)dn(2,'The well switch is still permanent, so get the owner’s permission.');else up(2,'Needs no permanent wiring.')}
+  if(s.perm==='less'){if(wall)dn(4,'Needs the most electrician work and permanent equipment.');else if(hy)up(1,'The cart moves. Only the transfer switch and inlet are permanent.');else if(sta)up(1.5,'One inlet and an interlock are the only wiring.');else up(2,s.water==='must'&&o.well?'Only the well switch is permanent.':'Needs no permanent wiring.')}
   if(s.move==='yes'||s.move==='maybe'){const k=s.move==='yes'?1:.5;if(wall)dn(4*k,'Can’t easily move to another house.');else up(2*k,'Can move to another house.')}
-  if(s.night==='yes'||s.night==='nice'){const k=s.night==='yes'?1:.4;if(oxy){if(n===1)up(5*k,'Two batteries last about 14 to 15 hours with oxygen and a fridge.');else if(n===8)up(4*k,'Two batteries last about 12 hours with oxygen and a fridge.');else if(whole||sta)up(5*k,'Oxygen and a fridge last about '+(sta?'30':sun?'48':'38')+' hours'+(sun?', even under winter clouds.':'.'));else if(auto)up(5*k,'Runs all night with no one refueling it.');else dn(4*k,'Oxygen and a fridge last about '+(n===5?'6½':'7')+' hours, which may not reach morning.')}else if(n===1||n===8||whole||sta||auto)up(1)}
+  if(s.night==='yes'||s.night==='nice'){const k=s.night==='yes'?1:.4;if(oxy){if(n===1)up(5*k,'Two batteries last about 14 to 15 hours with oxygen and a fridge.');else if(n===8)up(4*k,'Two batteries last about 12 hours with oxygen and a fridge.');else if(whole||sta)up(5*k,'Oxygen and a fridge last about '+(sta?'30':sun?'48':'38')+' hours'+(sun?', even under winter clouds.':'.'));else if(auto)up(5*k,'Runs all night with no one refueling it.');else dn(4*k,'Oxygen and a fridge last about '+(n===5||hy?'6½':'7')+' hours, which may not reach morning.')}else if(n===1||n===8||whole||sta||auto)up(1)}
   if(s.gen==='no'){if(auto)up(6,'No one has to start or refuel it.');else if(sun)up(sta?4.5:5.5,'The sun refills it, except in a long cloudy winter spell.');else if(whole)up(4,'Runs long without a generator, about 38 hours with oxygen and a fridge.');else if(n===1)up(3,'Runs 14 to 15 hours without a generator.');else if(n===8)up(2,'Runs about 12 hours before it needs a generator.');else dn(1,'Once the battery is empty, nothing refills it.')}
+  if(hy&&s.gen==='some')up(.5,'The generators start from a phone or a button, not only a pull cord.');
+  if(hy&&(s.long==='m'||s.long==='w'))up(2,'If one generator fails, the other still recharges it.');
+  if(hy)dn(s.when==='now'?2:.5,'Its inverter showed low stock, with more due in March 2027.');
   if(s.gen==='some'&&auto)up(2,'No one has to start or refuel it.');
   if(s.gen==='some'&&sun)up(1.5,'Needs the generator mainly in winter.');
   if(sun){if(s.sun==='no')stop.push('There’s no sunny ground for its nine panels.');else if(s.sun==='some')dn(2,'Shade would cut what the panels make.');else if(s.sun==='yes')up(1.5,'The yard has room for its panels.');
    if(s.long==='m'||s.long==='w')up(3,'Sunny days refill it, so the generator may not run at all from spring to fall.');dn(.5,'The panels need snow cleared and must come down before high wind.')}
-  if(sta)dn(+s.bud?0:2,'Highest parts cost of all eleven.');
+  if(sta)dn(+s.bud?0:2,'Highest parts cost of all twelve.');
   if(sta){if(s.long==='s')dn(3,'It’s a large system for short outages.');dn(s.when==='now'?4:1,'It was sold out on December 27.')}
   if(auto){if(s.long==='s')dn(3,'It’s a large system for short outages.');if(s.long==='m'||s.long==='w')up(3,'Runs for days on a large propane tank.');
    if(s.tank==='big')up(1.5,'The propane tank is already there.');if(s.tank==='small')dn(1.5,'A small tank would limit how long it runs.');if(s.tank==='no')dn(4,'Needs a propane tank and gas line first.');
@@ -271,7 +277,7 @@ function judge(s0){
   if(n===8&&s.lift!=='no')dn(1.5,'Weighs about 310 lb, so moving it may take two people.');
   if(s.cords==='no'&&wall)up(1,'No cords across the floor.');
   if(s.lift==='no'&&sta)dn(1,'Its pieces weigh 70 to 116 lb, so someone else has to set it up.');
-  if(s.lift==='no'&&!wall&&!sta)dn(n===8?4:n===5?2.5:1.5,'Weighs about '+(n===4?'124':n===5?'200':n===8?'310':'170')+' lb, so it would have to stay parked in one place.');
+  if(s.lift==='no'&&!wall&&!sta)dn(n===8?4:n===5||hy?2.5:1.5,'Weighs about '+(n===4?'124':n===5?'200':n===8?'310':hy?'190':'170')+' lb, so it would have to stay parked in one place.');
   if(cart&&s.diy==='no')stop.push('It’s home assembled, not factory made.');
   if(cart&&s.diy==='rather')dn(3,'It’s home assembled, not factory made.');
   if((n===4||sta)&&s.diy&&s.diy!=='yes')up(3,'Factory made, with nothing to assemble.');
@@ -280,20 +286,21 @@ function judge(s0){
   if(s.when==='now'&&wall)dn(auto?3:1.5,auto?'Needs permits, gas work and an electrician first.':'Has to wait for an electrician.');
   if(el>6561&&n===1)dn(4,'Its EG4 inverter is rated only to 6,561 ft, so it needs a different one.');
   if(el>8000&&n===2)dn(3,'Its generator’s altitude kit stops at 8,000 ft.');
-  if(el>7000&&(n===1||n===3||n===4||bat))dn(1,'The Westinghouse generator’s altitude parts are listed only to 7,000 ft.');
+  if(el>7000&&(n===1||n===3||n===4||(bat&&!hy)))dn(1,'The Westinghouse generator’s altitude parts are listed only to 7,000 ft.');
   if(el>7000&&el<=9000&&n===6)up(1,'Its generator has an altitude kit for up to 9,000 ft.');
+  if(el>3000&&hy)dn(1,'No altitude kit was found for its generators.');
   if(el>7000&&auto)up(1,'Needs no altitude parts, and still makes about '+(Math.round(14*(1-.035*el/1000)*10)/10)+' kW here.');
   if(el>9000&&n===6)dn(1,'Its generator’s altitude kit stops at 9,000 ft.');
   if(el>7000&&el<=9842&&sta)up(1,'Its maker rates it up to 9,842 ft.');
   if(el>9842&&sta)dn(3,'The power station is rated only to 9,842 ft.');
   if(el>9800&&n===4)dn(3,'The power station is rated only to about 9,800 ft.');
-  if(s.mw==='yes'){if(auto)up(.5,'Can run a microwave at any time.');else if(n===8||whole||sta)up(1,'Has room for a microwave on top of the medical devices and fridge.');else if(n===2)dn(.5,'Has the least room for a microwave, so other kitchen devices must be off.');else if(n===6)dn(.5,'The microwave can’t run while its small generator is on.')}
-  if(s.mon?.includes('away')){if(auto)dn(3,'No one can check it from away without added equipment.');else if(n===3||n===6||whole)up(.5);else up(1,'Family can check it from anywhere while the house has internet.')}
+  if(s.mw==='yes'){if(auto)up(.5,'Can run a microwave at any time.');else if(n===8||hy||whole||sta)up(1,'Has room for a microwave on top of the medical devices and fridge.');else if(n===2)dn(.5,'Has the least room for a microwave, so other kitchen devices must be off.');else if(n===6)dn(.5,'The microwave can’t run while its small generator is on.')}
+  if(s.mon?.includes('away')){if(auto)dn(3,'No one can check it from away without added equipment.');else if(n===3||n===6||hy||whole)up(.5);else up(1,'Family can check it from anywhere while the house has internet.')}
   if(s.mon?.includes('scr')&&(n===4||sta))up(2,'One screen shows watts, charge and time left.');
   if(s.mon?.includes('none')&&auto)up(2,'Needs the least checking.');
-  if(s.top==='cost')up({6:3,2:2,3:1}[n]||0,n===6?'Lowest parts cost of all eleven.':'');
-  if(s.top==='auto'&&n>2)up(auto?3:sta?1:2);if(s.top==='water'&&o.well)up(auto||bat?3:2);
-  if(s.top==='simple')up({6:2,4:3,5:1,10:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:sun?5:n===1||whole?4:n===8?3:0);
+  if(s.top==='cost')up({6:3,2:2,3:1}[n]||0,n===6?'Lowest parts cost of all twelve.':'');
+  if(s.top==='auto'&&n>2)up(auto?3:sta||hy?1:2);if(s.top==='water'&&o.well)up(auto||bat?3:2);
+  if(s.top==='simple')up({6:2,4:3,5:1,10:1}[n]||0,n===4?'Least to install and nothing to assemble.':'');if(s.top==='run')up(auto?5:sun?5:n===1||whole?4:n===8?3:hy?2:0);
   return{o,p,pros,cons,stop,c}
  }).sort((a,b)=>(a.stop.length-b.stop.length)||(b.p-a.p)||(a.c-b.c))
 }
@@ -310,11 +317,12 @@ function todo(s,top){
  if(el>7000&&[1,3,4,5,8,9,10,11].includes(o.n))t.push('Ask Westinghouse if the generator can run at '+el.toLocaleString('en-US')+' ft.');
  if(el>3000&&o.n===6)t.push('Have a mechanic fit the WEN’s altitude kit before the first outage.');
  if(el>6561&&o.n===1)t.push('Pick a replacement inverter rated for '+el.toLocaleString('en-US')+' ft.');
- if(el>6561&&[2,3,5,6,8,9,11].includes(o.n))t.push('Ask the inverter maker about '+el.toLocaleString('en-US')+' ft.');
+ if(el>6561&&[2,3,5,6,8,9,11,12].includes(o.n))t.push('Ask the inverter maker about '+el.toLocaleString('en-US')+' ft.');
  if(s.mw==='yes')t.push('Read the input watts on the microwave’s label. The plans assume 1,500W.');
  if(s.mon?.includes('away')&&o.n!==7)t.push('Plug the internet router into backup power, or no one can check the system from away.');
  if(s.mon?.includes('away')&&o.n===7)t.push('Ask the installer about adding remote monitoring, and the propane supplier about a tank monitor.');
  if(o.n!==7)t.push('Set up the phone app and test it before the first outage.');
+ if(o.n===12)t.push('Ask Temgo if its battery can run indoors with an inverter, and charge from both chargers at once.','Ask Humsienk for the true power rating and ship date.','Ask maXpeedingrods if the generators can run at '+el.toLocaleString('en-US')+' ft.','Find out what the second 240V circuit is, and its watts.','Have the electrician put a 30A breaker on the cart’s outlet, and check that no circuits share a neutral.');
  if(o.n===4)t.push('Confirm the power station’s stock and ship date.');
  if(o.n===8)t.push('Have the electrician choose the battery cable size and main breaker, and add 30A protection for the well cord.');
  if(o.kind==='cart')t.push('Have an electrician review the parts first, then check the finished cart.');
@@ -322,7 +330,7 @@ function todo(s,top){
  if(o.n===10)t.push('Watch for the station to come back in stock.','Ask the inspector and electrician about an interlock on this panel, and how the station’s neutral is wired.','Price the cords and solar cable. The panel and stand prices are estimates.');
  if(o.n===11)t.push('Ask the inspector about solar permits, a shutoff and how far the panels can sit from the house.');
  if(o.kind==='whole')t.push('Ask the insurer and inspector if they accept a battery that isn’t UL listed.','Find an indoor spot above freezing, near the panel, that can hold 591 lb.','Read the water heater’s watts. The plan assumes 4,500W.');
- if(o.n<4||o.kind==='whole'||o.n===10)t.push('Get an electrician’s quote. Labor isn’t in the parts cost.');
+ if(o.n<4||o.kind==='whole'||o.n===10||o.n===12)t.push('Get an electrician’s quote. Labor isn’t in the parts cost.');
  t.push('Add up the watts of everything they want to run.');
  if(s.fuel?.includes('none')&&o.n!==7)t.push('Settle which fuel to store, and where.');
  return t}
@@ -331,12 +339,12 @@ function alerts(s,rs){
  if(top.stop.length)a.push('No option meets every must-have. The closest is shown. '+top.stop.join(' '));
  if(s.med?.includes('oxy')&&s.cyl&&s.cyl!=='yes')a.push('Arrange backup oxygen with the supplier before relying on any battery. A battery system can fail or run out.');
  if(!el(s))a.push('The elevation is missing, so altitude limits aren’t counted yet. Add it before relying on this ranking.');
- if(s.hard?.includes('big'))a.push('None of the eleven is sized for electric heat. Version 7 might run a range, but only after a load check.');
+ if(s.hard?.includes('big'))a.push('None of the twelve is sized for electric heat. Version 7 might run a range, but only after a load check.');
  if(top.o.n===7&&hasMed(s))a.push('Champion’s manual says not to use this generator for life support devices. Keep backup oxygen, and tell the power company someone depends on power.');
  if(s.water==='must'&&s.volt==='120')a.push('A 120V pump would need different well wiring than these plans show.');
  if(s.water==='must'&&s.hp==='more')a.push('The plans were sized for a 1/2 hp pump. Recheck the generator and well switch for a larger one.');
  if(s.gen==='no'&&top.o.sun)a.push('No one could run the generator in a long cloudy winter spell. Oxygen and a fridge would then last about '+(top.o.n===10?'30':'48')+' hours, so keep backup oxygen.');
- else if(s.gen==='no'&&top.o.n!==7)a.push('Only version 7 starts its own generator, and only versions 10 and 11 refill from the sun. With this one, no one could recharge the battery in a long outage.');
+ else if(s.gen==='no'&&top.o.n!==7)a.push('Only version 7 starts its own generator, and only versions 10 and 11 refill from the sun. With this one, no one could refuel it or recharge its battery in a long outage.');
  return a}
 const lis=a=>a.map(t=>'<li>'+esc(t)+'</li>').join('');
 const ansText=(q,s)=>q.num?(s[q.id]?Number(s[q.id]).toLocaleString('en-US')+' ft':''):q.m?(s[q.id]||[]).map(v=>q.o.find(x=>x[0]===v)?.[1]).filter(Boolean).join(', '):q.o.find(x=>x[0]===s[q.id])?.[1]||'';
@@ -368,7 +376,7 @@ function draw(){
  $('todo').innerHTML=ready?lis(todo(S,top)):lis(['Shown once the key questions are answered.']);
  $('list').innerHTML=rs.map(r=>`<article><div><h3>${r.o.n}. ${r.o.name}</h3><p class="m">${ready?level(r)+'. ':''}About ${money(r.c)} in parts</p><p><a href="https://claude.ai/artifact/${r.o.url}">Open the slides</a></p></div><div><p>${r.o.d}</p><ul>${r.stop.map(t=>`<li class="no">${esc(t)}</li>`).join('')+r.pros.slice(0,3).map(t=>`<li class="yes">${esc(t)}</li>`).join('')+r.cons.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`).join('');
  const w=o.well&&(S.water==='must'||!S.water);
- for(const[i,on]of[['mWall',o.kind==='wall'||o.kind==='whole'],['mTwo',o.two],['mStation',o.kind==='station'],['mCart',o.kind==='cart'],['mWell',w&&!o.sun&&o.kind!=='auto'&&o.kind!=='whole'],['wLine',w&&!o.sun&&o.kind!=='auto'&&o.kind!=='whole'],['mAuto',o.kind==='auto'],['mGen',o.kind!=='auto'],['mSun',o.sun]])$(i).style.display=on?'':'none';
+ for(const[i,on]of[['mWall',o.kind==='wall'||o.kind==='whole'],['mTwo',o.two],['mStation',o.kind==='station'],['mCart',o.kind==='cart'],['mWell',w&&!o.sun&&!['auto','whole'].includes(o.kind)],['wLine',w&&!o.sun&&!['auto','whole'].includes(o.kind)],['mAuto',o.kind==='auto'],['mGen',o.kind!=='auto'],['mSun',o.sun],['mPair',o.n===12]])$(i).style.display=on?'':'none';
  $('sName').textContent=ready?`Version ${o.n}`:'';$('sSub').textContent=ready?o.name:'';
  $('barT').textContent=ready?`Leading: ${o.n}. ${o.name}`:`${left} questions left`;
  $('copy').disabled=false;return{rs,top,ready,F,ls}}
@@ -389,7 +397,7 @@ let sure=0;$('reset').addEventListener('click',e=>{if(!sure){sure=1;e.target.tex
  sure=0;e.target.textContent='Start a new interview';if(sent){location.href=location.pathname;return}S=EMPTY();fill();save();draw();scrollTo(0,0)});
 let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(sent)S=sent;if(x&&typeof x==='object')S={...EMPTY(),...x};if(S.bud==='99999')S.bud='';
-if(sent)$('src').textContent='These answers came from the client’s form. Change any of them and the eleven options re-rank.';
+if(sent)$('src').textContent='These answers came from the client’s form. Change any of them and the twelve options re-rank.';
 if(bad)$('src').textContent='This link is incomplete, so the answers couldn’t be read. Ask the client to send it again.';
 build();fill();draw();
 }
