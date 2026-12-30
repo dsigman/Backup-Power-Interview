@@ -206,6 +206,8 @@ aside>p{color:var(--soft);font-size:16px;margin:4px 0 8px}
 <label for="an-bud">Total budget, installed<span class="usd">$<input id="an-bud" type="text" inputmode="numeric" maxlength="6"></span></label>
 <p class="why">Leave it blank to use the top of the range the client picked.</p>
 <h3>Presentation for the client</h3>
+<div class="opts" role="group" aria-label="Designs to show the client" id="cats"></div>
+<p class="why">Tap a design to take it out of the presentation completely.</p>
 <p class="why" id="incT"></p>
 <label class="ck"><input type="checkbox" id="an-sol"> Include future solar upgrades</label>
 <label for="an-pan">Panel to plan with<select id="an-pan"><option value="350">ZOUPW 350W Standard, $369.99</option><option value="450">ZOUPW 450W Standard, $499.99</option><option value="pro">ZOUPW 450W PRO, $569.99</option></select></label>
@@ -464,6 +466,8 @@ const ADD={
 const TIMER=[7,9,11];
 const addOn=(id,n,s)=>ADD[id].on.includes(+n)&&!!A(s).v[n]?.a?.includes(id);
 const extras=(n,s)=>[...(TIMER.includes(n)&&s.hard?.includes('wh')?[['Hot water timer','Intermatic EH40',126.99]]:[]),...Object.keys(ADD).filter(k=>addOn(k,n,s)).map(k=>['Add-on: '+ADD[k].n(s).replace(/^./,m=>m.toLowerCase()),ADD[k].m,ADD[k].c])];
+// A design is out when every one of its builds is unticked. It then appears nowhere in the presentation.
+const catOut=(c,s)=>O.filter(o=>o.cat===c).every(o=>A(s).v[o.n]?.i===0);
 const byId=t=>O.find(o=>o.id===t.toUpperCase());
 const ALLOW={1:[2000,4500],3:[1500,3500],4:[500,1600],5:[800,2100],7:[1300,4300],8:[700,2000],9:[2500,6000],10:[300,1500],11:[3000,7500],12:[800,2400],13:[900,2500]};
 const INST={1:'Inlet, fuses, shutoff, busbars, electrician',2:'Inlet, cord, fuses, busbars, electrician',3:'Inlet, cord, fuse, shutoff, altitude parts, electrician',4:'Cords, altitude parts, well switch wiring',5:'50A outlet box, fuse, cords, altitude parts, well switch wiring',6:'50A outlet box, fuse, cords, electrician’s check',7:'Base, wiring, gas line, permits',8:'Breaker, cords, altitude parts, well switch wiring',9:'Backup panel, switch, cables, permits, electrician',10:'Cords, solar cable, solar wiring',11:'Backup panel, switch, solar shutoff, permits, electrician',12:'Fuses, breaker, cords, switch wiring, electrician',13:'30A breaker, cords, altitude parts, switch wiring, electrician'};
@@ -725,7 +729,7 @@ function finish(D,label){
  D.forEach((d,i)=>{if(d.plain)return;let z=30;while(z>22&&lines(d.title,CW,z,1)>1)z--;d.els.unshift(T(X0,.5,CW,hgt(d.title,CW,z,1),d.title,z,{b:1,c:NAVY,h1:1}));d.els.push(T(X0,7.02,9,.2,label,10,{c:SOFT}),T(11.73,7.02,1,.2,String(i+1),10,{c:SOFT,a:'r'}))});}
 
 function buildDeck(s,pics){
- const rs=rank(s),inc=included(s,rs),a=A(s),D=[],name=(s.label||'').trim(),b=budOf(s),RQ=new Map(rs.map(r=>[r.o.n,reqs(s,r)])),TT=new Map(rs.map(r=>[r.o.n,total(r,s)]));
+ const all0=rank(s),rs=all0.filter(r=>!catOut(r.o.cat,s)),inc=included(s,rs),a=A(s),D=[],name=(s.label||'').trim(),b=budOf(s),RQ=new Map(rs.map(r=>[r.o.n,reqs(s,r)])),TT=new Map(rs.map(r=>[r.o.n,total(r,s)]));
  const{slide,cols,table}=deckKit(D);
  const nm=r=>r.o.name,low=r=>nm(r).replace(/^(?!240|120|10kW)./,c=>c.toLowerCase());
  const gap=q=>q.ask+' ('+(q.st==='check'?'not confirmed':ST[q.st].toLowerCase())+'): '+q.why,refill=r=>r.o.n===7?'Propane deliveries':r.o.refill;
@@ -734,7 +738,7 @@ function buildDeck(s,pics){
  const bad=n=>RQ.get(n).filter(q=>q.st!=='yes');
 
  // The closest option to the budget, if nothing on the short list stays inside it.
- const near=b&&inc.length&&!inc.some(r=>TT.get(r.o.n).st==='in')?rs.filter(r=>!r.no.length&&!inc.includes(r)&&TT.get(r.o.n).lo<=b).sort((p,q)=>p.stop.length-q.stop.length||q.p-p.p)[0]:null;
+ const near=b&&inc.length&&!inc.some(r=>TT.get(r.o.n).st==='in')?rs.filter(r=>!r.no.length&&a.v[r.o.n]?.i!==0&&!inc.includes(r)&&TT.get(r.o.n).lo<=b).sort((p,q)=>p.stop.length-q.stop.length||q.p-p.p)[0]:null;
 
  // 1. Title
  const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
@@ -750,7 +754,7 @@ function buildDeck(s,pics){
   cols('What you asked for',[{head:'What you need',items:all.slice(0,half)},{items:all.slice(half)},{head:'What we know',items:facts}].filter(c=>c.items.length))}
 
  // 2b. The four designs
- if(inc.length)table('Four ways to do it',['Design','What it is','Best match for you','Likely total, installed','How it fits'],Object.entries(CATS).map(([c,[t,d]])=>{const r=inc.find(r=>r.o.cat===c)||rs.find(r=>r.o.cat===c),f=level(r),w=[...r.no,...r.stop][0]||(inc.includes(r)?r.pros.find(p=>!/budget/i.test(p)):costly(r,s)?'It costs more than twice the budget.':r.cons[0])||'';return[{t:c+': '+t,b:1},d,{t:r.o.id+' '+nm(r),b:1},totalText(TT.get(r.o.n)),{t:f+'. '+you(w),c:inc.includes(r)?GOOD:r.no.length||r.stop.length?BAD:INK}]}),[2.1,3.2,2.35,1.95,2.53],{bot:6.3,after:y=>[T(X0,y,CW,.5,'How to read the IDs: '+IDKEY,14,{c:SOFT})]});
+ if(inc.length)table(['','The design at a glance','Two ways to do it','Three ways to do it','Four ways to do it'][Object.keys(CATS).filter(c=>!catOut(c,s)).length],['Design','What it is','Best match for you','Likely total, installed','How it fits'],Object.entries(CATS).filter(([c])=>!catOut(c,s)).map(([c,[t,d]])=>{const r=inc.find(r=>r.o.cat===c)||rs.find(r=>r.o.cat===c),f=level(r),w=[...r.no,...r.stop][0]||(inc.includes(r)?r.pros.find(p=>!/budget/i.test(p)):costly(r,s)?'It costs more than twice the budget.':r.cons[0])||'';return[{t:c+': '+t,b:1},d,{t:r.o.id+' '+nm(r),b:1},totalText(TT.get(r.o.n)),{t:f+'. '+you(w),c:inc.includes(r)?GOOD:r.no.length||r.stop.length?BAD:INK}]}),[2.1,3.2,2.35,1.95,2.53],{bot:6.3,after:y=>[T(X0,y,CW,.5,'How to read the IDs: '+IDKEY,14,{c:SOFT})]});
 
  // 3. The short answer
  if(inc.length){
@@ -881,7 +885,7 @@ function buildDeck(s,pics){
  if(inc.length){const al=alerts(s,[inc[0],...inc.slice(1)]).filter(t=>!/^No option meets|^[BGHP]\d+\S* likely costs/.test(t)).map(you),td=todo(s,inc[0]).map(you),h=al.reduce((n,t)=>n+hgt(t,CW-.76,14)+.08,0),half=Math.ceil(td.length/2),ex=[];
   if(al.length){let y=1.62;ex.push(R(X0,1.5,CW,h+.2,SAND));for(const t of al){const k=hgt(t,CW-.76,14);ex.push(T(X0+.25,y,CW-.5,k,t,14,{bu:1,c:'6B3800'}));y+=k+.08}}
   cols('Before you buy the '+low(inc[0]),[{items:td.slice(0,half)},{items:td.slice(half)}],al.length?1.9+h:1.5,6.75,ex)}
- cols('How these figures were worked out',[{items:['Parts prices were seen from December 26 to 30, 2026, before tax and shipping. H10’s cart prices are from November 15.','What is still to buy, plus installation, is our planning estimate for each option. It isn’t a quote.',...(inc.some(r=>fee(r.o.n))?['Hand trucks include a '+money(BUILD)+' fee to build and test the cart and set up its 50A outlet. The outlet doesn’t add power. The inverter sets the limit: '+inc.filter(r=>fee(r.o.n)).map(r=>({5:'6,500W',8:'10,000W',12:'6,500W'})[r.o.n]+' for '+r.o.id).join(', ')+'.']:[]),'The installation estimate draws on published 2026 ranges: $300 to $1,200 in labor for a manual transfer switch (AlternativePower), $1,500 to $5,000 for standby generator installation (GeneratorInstallCo, citing HomeAdvisor), $2,000 to $5,000 for home battery installation (HowMuchDoesThatCost) and up to $1,800 for a propane tank (HomeGuide). A remote mountain site can cost more.',...(solN.length?['Solar figures use profileSOLAR’s seasonal averages for Colorado Springs, less 20%. Panel prices were seen on Amazon on December 30, 2026.']:[])]},{items:['Runtimes assume average draws of about 570W for oxygen and a fridge, or 185W for a CPAP, router and lamps. P18-WS and B32-S use winter sun figures.','Altitude figures take off 3.5% of generator power for each 1,000 ft.','This guide compares options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier.']}]);
+ cols('How these figures were worked out',[{items:['Parts prices were seen from December 26 to 30, 2026, before tax and shipping.'+(inc.some(r=>r.o.n===8)?' H10’s cart prices are from November 15.':''),'What is still to buy, plus installation, is our planning estimate for each option. It isn’t a quote.',...(inc.some(r=>fee(r.o.n))?['Hand trucks include a '+money(BUILD)+' fee to build and test the cart and set up its 50A outlet. The outlet doesn’t add power. The inverter sets the limit: '+inc.filter(r=>fee(r.o.n)).map(r=>({5:'6,500W',8:'10,000W',12:'6,500W'})[r.o.n]+' for '+r.o.id).join(', ')+'.']:[]),'The installation estimate draws on published 2026 ranges: $300 to $1,200 in labor for a manual transfer switch (AlternativePower), $1,500 to $5,000 for standby generator installation (GeneratorInstallCo, citing HomeAdvisor), $2,000 to $5,000 for home battery installation (HowMuchDoesThatCost) and up to $1,800 for a propane tank (HomeGuide). A remote mountain site can cost more.',...(solN.length?['Solar figures use profileSOLAR’s seasonal averages for Colorado Springs, less 20%. Panel prices were seen on Amazon on December 30, 2026.']:[])]},{items:['Runtimes assume average draws of about 570W for oxygen and a fridge, or 185W for a CPAP, router and lamps.'+(inc.some(r=>r.o.sun)?' Builds with solar use winter sun figures.':''),'Altitude figures take off 3.5% of generator power for each 1,000 ft.','This guide compares options. It doesn’t replace a load test, an electrician’s review or advice from the oxygen supplier.']}]);
  // Decisions first, supporting detail after, so the talk can stop at "Before you buy".
  if(inc.length){const app=/^(How hard each engine|Adding layers of backup|Is hot water worth|Future solar|What each portable|Why add solar|What we saw on site|Options we left out|How these figures)/,buy=/^Before you buy/,m=D.filter(d=>!app.test(d.title)&&!buy.test(d.title)),b2=D.filter(d=>buy.test(d.title)),x=D.filter(d=>app.test(d.title)),site=x.filter(d=>/^What we saw/.test(d.title)),rest=x.filter(d=>!site.includes(d));
   D.splice(0,D.length,...m,...site,...b2,{title:'Appendix',plain:1,els:[R(0,0,13.333,7.5,NAVY),T(.8,2.7,9,.7,'Appendix: the details',40,{b:1,c:WHITE}),T(.8,3.6,11,.4,'Engine hours, backup layers, hot water, solar, and how the figures were worked out',20,{c:'D3E0EB'})]},...rest)}
@@ -1051,6 +1055,7 @@ function buildBid(s,n){
 // ---------- Your analysis, and the presentation controls ----------
 const setA=f=>{const a=A(S);f(a);S.an=a};
 function buildA(){
+ $('cats').innerHTML=Object.entries(CATS).map(([c,[t]])=>`<button type="button" data-cat="${c}">${c}: ${t}</button>`).join('');
  $('an-bid').innerHTML=O.map(o=>`<option value="${o.n}">${o.id} ${o.name}</option>`).join('');
  $('sites').innerHTML=SITE.map(([g,ts])=>`<div class="sg"><h4>${g}</h4><div class="opts">${ts.map(t=>`<button type="button" data-site="${t[0]}">${t[1]}</button>`).join('')}</div></div>`).join('');
  $('vers').innerHTML=O.map(o=>`<details id="v-${o.n}"><summary><span><b>${o.id} ${o.name}</b> <span id="vt-${o.n}"></span></span></summary><div class="vb"><p class="why" id="vr-${o.n}"></p><div class="opts" role="group" aria-label="Your verdict on ${o.id}">${VERD.map(([k,t])=>`<button type="button" data-verd="${o.n}" data-k="${k}">${t}</button>`).join('')}</div><label for="vw-${o.n}">Why, in words the client can read<textarea id="vw-${o.n}" data-vw="${o.n}" maxlength="400"></textarea></label><div role="group" aria-label="Add-ons for ${o.id}"><h4>Add-ons</h4><div class="opts">${Object.keys(ADD).filter(k=>ADD[k].on.includes(o.n)).map(k=>`<button type="button" data-add="${k}" data-n="${o.n}"></button>`).join('')||'<span class="why">None for this build. It already has two generators.</span>'}</div></div><label for="vq-${o.n}">Installed quote, with parts and any build fee (optional)<span class="usd">$<input id="vq-${o.n}" data-vq="${o.n}" type="text" inputmode="numeric" maxlength="6"></span></label><label class="ck"><input type="checkbox" data-inc="${o.n}"> Include in the presentation</label></div></details>`).join('');
@@ -1064,6 +1069,7 @@ function drawA(rs,ready){
  const a=A(S),inc=ready?included(S,rs):[],on=n=>inc.some(r=>r.o.n===n),rows=noteRows(S);
  for(const b of document.querySelectorAll('[data-site]'))b.setAttribute('aria-pressed',a.site.includes(b.dataset.site));
  for(const b of document.querySelectorAll('[data-verd]'))b.setAttribute('aria-pressed',(a.v[b.dataset.verd]?.k||'')===b.dataset.k);
+ for(const b of document.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',!catOut(b.dataset.cat,S));
  for(const b of document.querySelectorAll('[data-add]')){const k=b.dataset.add,c=ADD[k].c;b.textContent=ADD[k].n(S)+(c?', '+money(Math.round(c)):', quote');b.setAttribute('aria-pressed',addOn(k,b.dataset.n,S))}
  for(const b of document.querySelectorAll('[data-nt]'))b.setAttribute('aria-pressed',(a.nt[b.dataset.nt]?.k||'')===b.dataset.k);
  for(const c of document.querySelectorAll('[data-inc]'))c.checked=on(+c.dataset.inc);
@@ -1075,7 +1081,7 @@ function drawA(rs,ready){
  const h=heard(a.say+'\n'+a.priv).filter(x=>(a.v[x.n]?.k||'')!==x.k);
  $('heard').innerHTML=h.map(x=>`<button type="button" data-hear="${x.n}" data-k="${x.k}" data-w="${esc(x.w)}">Mark ${O.find(o=>o.n===x.n).id} ${{no:'a no-go',up:'a better fit',down:'a weaker fit'}[x.k]}</button>`).join('');$('heardT').hidden=!h.length;
  const left=rows.filter(n=>n.open&&!n.out).length;
- $('incT').textContent=ready&&!inc.length?'Every option is a no-go, so there’s nothing to present yet. Change a verdict or a site finding first.':!ready?'Answer the key questions first. Then you can make the presentation.':'It will cover '+inc.map(r=>r.o.id+' '+r.o.name).join('; ')+'.'+((m=>m.length?' Left out for costing more than twice the budget: '+m.map(r=>r.o.id+' '+r.o.name).join('; ')+'. You can add '+(m.length>1?'them':'it')+' back under your verdicts.':'')(rs.filter(r=>strong(r)&&costly(r,S)&&!on(r.o.n))))+(left?' '+(left===1?'One note still needs':left+' notes still need')+' your answer.':'');
+ $('incT').textContent=ready&&!inc.length?'Every option is a no-go, so there’s nothing to present yet. Change a verdict or a site finding first.':!ready?'Answer the key questions first. Then you can make the presentation.':'It will cover '+inc.map(r=>r.o.id+' '+r.o.name).join('; ')+'.'+((m=>m.length?' Left out for costing more than twice the budget: '+m.map(r=>r.o.id+' '+r.o.name).join('; ')+'. You can add '+(m.length>1?'them':'it')+' back under your verdicts.':'')(rs.filter(r=>strong(r)&&costly(r,S)&&!on(r.o.n)&&!catOut(r.o.cat,S))))+(left?' '+(left===1?'One note still needs':left+' notes still need')+' your answer.':'');
  $('make').disabled=!ready||!inc.length;$('makeb').disabled=!ready;if(!bidSet&&inc.length)$('an-bid').value=inc[0].o.n;stale()}
 let deck=null,file=null,cur=0,bidSet=0;
 function stale(){if(deck&&deck.key!==JSON.stringify(S))$('stale').hidden=false}
@@ -1106,6 +1112,7 @@ function initA(){
  $('analysis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.hw)setA(a=>{a.hw=d.hw==='must'?'must':''});
   else if(d.site)setA(a=>{a.site=a.site.includes(d.site)?a.site.filter(x=>x!==d.site):[...a.site,d.site]});
+  else if(d.cat){const out=catOut(d.cat,S);setA(a=>{for(const o of O)if(o.cat===d.cat){const v=a.v[o.n]={...a.v[o.n]};if(out)delete v.i;else v.i=0}})}
   else if(d.add)setA(a=>{const v=a.v[d.n]={...a.v[d.n]},l=v.a||[];v.a=l.includes(d.add)?l.filter(x=>x!==d.add):[...l,d.add]});
   else if(d.verd)setA(a=>{const v=a.v[d.verd]={...a.v[d.verd]};if(d.k)v.k=d.k;else delete v.k;if(d.k==='no'||d.k==='up')delete v.i});
   else if(d.hear){setA(a=>{const v=a.v[d.hear]={...a.v[d.hear],k:d.k};delete v.i;if(!v.w)v.w=d.w});$('vw-'+d.hear).value=A(S).v[d.hear].w}
